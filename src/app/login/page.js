@@ -3,80 +3,70 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import AuthCard from "@/components/AuthCard";
+import Field from "@/components/Field";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { useAuth } from "@/context/AuthContext";
+import { afterLogin } from "@/lib/afterLogin";
 import { postData } from "@/lib/api";
+import { useAction } from "@/lib/useAction";
+import { t } from "@/lib/text";
 
 export default function LoginPage() {
   const router = useRouter();
-  const { saveUser } = useAuth();
+  const { startSession } = useAuth();
+  const { busy, error, run } = useAction();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [error, setError] = useState("");
-  const [loading, setLoading] = useState(false);
 
-  async function handleSubmit(event) {
+  function handleSubmit(event) {
     event.preventDefault(); // stop the page from reloading
-    setError("");
-    setLoading(true);
 
-    try {
-      const user = await postData("/auth/login", { email, password });
-      saveUser(user);
-      router.push("/");
-    } catch (err) {
-      setError(err.message);
-    }
-
-    setLoading(false);
+    run(async () => {
+      const session = await postData("/auth/login", { email, password });
+      startSession(session);
+      router.push(afterLogin(session.user));
+    });
   }
 
   return (
-    <main className="mx-auto flex w-full max-w-md flex-1 items-center px-4 py-10">
-      <form
-        onSubmit={handleSubmit}
-        className="w-full space-y-5 rounded-2xl border border-ink/10 bg-white p-6 shadow-sm"
-      >
-        <h1 className="text-2xl font-extrabold text-ink">Welcome back</h1>
+    <AuthCard title="Welcome back" text="Log in to order food and book a table." onSubmit={handleSubmit}>
+      <Field
+        label="Email"
+        type="email"
+        autoComplete="email"
+        value={email}
+        onChange={(e) => setEmail(e.target.value)}
+        required
+      />
+      <Field
+        label="Password"
+        type="password"
+        autoComplete="current-password"
+        value={password}
+        onChange={(e) => setPassword(e.target.value)}
+        required
+      />
 
-        <div className="space-y-2">
-          <Label htmlFor="email">Email</Label>
-          <Input
-            id="email"
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-          />
-        </div>
+      <p className="text-right text-sm">
+        <Link href="/forgot-password" className="font-semibold text-coral">
+          {t("Forgot password?")}
+        </Link>
+      </p>
 
-        <div className="space-y-2">
-          <Label htmlFor="password">Password</Label>
-          <Input
-            id="password"
-            type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-          />
-        </div>
+      {error && <p className="text-sm font-medium text-coral">{t(error)}</p>}
 
-        {error && <p className="text-sm font-medium text-coral">{error}</p>}
+      <Button type="submit" className="w-full" disabled={busy}>
+        {busy ? t("Please wait...") : t("Login")}
+      </Button>
 
-        <Button type="submit" className="w-full" disabled={loading}>
-          {loading ? "Please wait..." : "Login"}
-        </Button>
-
-        <p className="text-center text-sm text-ink/60">
-          New here?{" "}
-          <Link href="/register" className="font-semibold text-coral">
-            Create an account
-          </Link>
-        </p>
-      </form>
-    </main>
+      <p className="text-center text-sm text-ink/60">
+        {t("New here?")}{" "}
+        <Link href="/register" className="font-semibold text-coral">
+          {t("Create an account")}
+        </Link>
+      </p>
+    </AuthCard>
   );
 }

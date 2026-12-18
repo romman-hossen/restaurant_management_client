@@ -3,127 +3,88 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import AuthCard from "@/components/AuthCard";
+import Field from "@/components/Field";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { useAuth } from "@/context/AuthContext";
+import { afterLogin } from "@/lib/afterLogin";
 import { postData } from "@/lib/api";
+import { useAction } from "@/lib/useAction";
+import { t } from "@/lib/text";
+
+// The names must match what the server expects
+const emptyForm = { first_name: "", last_name: "", email: "", phone_number: "", password: "" };
 
 export default function RegisterPage() {
   const router = useRouter();
+  const { startSession } = useAuth();
+  const { busy, error, run } = useAction();
 
-  const [firstName, setFirstName] = useState("");
-  const [lastName, setLastName] = useState("");
-  const [email, setEmail] = useState("");
-  const [phone, setPhone] = useState("");
-  const [password, setPassword] = useState("");
-  const [error, setError] = useState("");
-  const [loading, setLoading] = useState(false);
+  const [form, setForm] = useState(emptyForm);
+  const [confirm, setConfirm] = useState("");
 
-  async function handleSubmit(event) {
+  const bind = (field) => ({
+    value: form[field],
+    onChange: (event) => setForm({ ...form, [field]: event.target.value }),
+  });
+
+  function handleSubmit(event) {
     event.preventDefault(); // stop the page from reloading
-    setError("");
-    setLoading(true);
 
-    try {
-      // The names on the left must match what the server expects
-      await postData("/auth/register", {
-        first_name: firstName,
-        last_name: lastName,
-        email: email,
-        phone_number: phone,
-        password: password,
-      });
-      router.push("/login");
-    } catch (err) {
-      setError(err.message);
-    }
-
-    setLoading(false);
+    run(async () => {
+      if (form.password !== confirm) throw new Error("The two passwords are not the same");
+      const session = await postData("/auth/register", form);
+      startSession(session);
+      router.push(afterLogin(session.user));
+    });
   }
 
   return (
-    <main className="mx-auto flex w-full max-w-md flex-1 items-center px-4 py-10">
-      <form
-        onSubmit={handleSubmit}
-        className="w-full space-y-5 rounded-2xl border border-ink/10 bg-white p-6 shadow-sm"
-      >
-        <h1 className="text-2xl font-extrabold text-ink">Create your account</h1>
+    <AuthCard title="Create your account" text="It only takes a minute." onSubmit={handleSubmit}>
+      <div className="grid grid-cols-2 gap-4">
+        <Field label="First name" maxLength={50} autoComplete="given-name" required {...bind("first_name")} />
+        <Field label="Last name" maxLength={50} autoComplete="family-name" required {...bind("last_name")} />
+      </div>
+      <Field label="Email" type="email" autoComplete="email" required {...bind("email")} />
+      <Field
+        label="Phone number (optional)"
+        type="tel"
+        autoComplete="tel"
+        pattern="\+?[0-9]{7,15}"
+        title="7 to 15 digits, optionally starting with +"
+        placeholder="+8801XXXXXXXXX"
+        {...bind("phone_number")}
+      />
+      <Field
+        label="Password"
+        hint="At least 8 characters"
+        type="password"
+        autoComplete="new-password"
+        minLength={8}
+        required
+        {...bind("password")}
+      />
+      <Field
+        label="Confirm password"
+        type="password"
+        autoComplete="new-password"
+        value={confirm}
+        onChange={(e) => setConfirm(e.target.value)}
+        required
+      />
 
-        <div className="grid grid-cols-2 gap-4">
-          <div className="space-y-2">
-            <Label htmlFor="firstName">First name</Label>
-            <Input
-              id="firstName"
-              minLength={3}
-              maxLength={50}
-              value={firstName}
-              onChange={(e) => setFirstName(e.target.value)}
-              required
-            />
-          </div>
-          <div className="space-y-2">
-            <Label htmlFor="lastName">Last name</Label>
-            <Input
-              id="lastName"
-              minLength={3}
-              maxLength={50}
-              value={lastName}
-              onChange={(e) => setLastName(e.target.value)}
-              required
-            />
-          </div>
-        </div>
+      {error && <p className="text-sm font-medium text-coral">{t(error)}</p>}
 
-        <div className="space-y-2">
-          <Label htmlFor="email">Email</Label>
-          <Input
-            id="email"
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-          />
-        </div>
+      <Button type="submit" className="w-full" disabled={busy}>
+        {busy ? t("Please wait...") : t("Register")}
+      </Button>
 
-        <div className="space-y-2">
-          <Label htmlFor="phone">Phone number</Label>
-          <Input
-            id="phone"
-            type="tel"
-            pattern="\+?[0-9]{7,15}"
-            title="7 to 15 digits, optionally starting with +"
-            placeholder="+8801XXXXXXXXX"
-            value={phone}
-            onChange={(e) => setPhone(e.target.value)}
-            required
-          />
-        </div>
-
-        <div className="space-y-2">
-          <Label htmlFor="password">Password (min 6 characters)</Label>
-          <Input
-            id="password"
-            type="password"
-            minLength={6}
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-          />
-        </div>
-
-        {error && <p className="text-sm font-medium text-coral">{error}</p>}
-
-        <Button type="submit" className="w-full" disabled={loading}>
-          {loading ? "Please wait..." : "Register"}
-        </Button>
-
-        <p className="text-center text-sm text-ink/60">
-          Already have an account?{" "}
-          <Link href="/login" className="font-semibold text-coral">
-            Login
-          </Link>
-        </p>
-      </form>
-    </main>
+      <p className="text-center text-sm text-ink/60">
+        {t("Already have an account?")}{" "}
+        <Link href="/login" className="font-semibold text-coral">
+          {t("Login")}
+        </Link>
+      </p>
+    </AuthCard>
   );
 }
