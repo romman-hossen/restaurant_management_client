@@ -7,6 +7,7 @@ import NextLink from "@/components/NextLink";
 import { Button } from "@/components/ui/button";
 import { afterLogin } from "@/lib/afterLogin";
 import { ask, authClient } from "@/lib/auth-client";
+import { showAfterReload } from "@/lib/notify";
 import { useAction } from "@/lib/useAction";
 import { t } from "@/lib/text";
 
@@ -14,7 +15,7 @@ import { t } from "@/lib/text";
 const emptyForm = { first_name: "", last_name: "", email: "", phone_number: "", password: "" };
 
 export default function RegisterPage() {
-  const { busy, error, run } = useAction();
+  const { busy, run } = useAction();
 
   const [form, setForm] = useState(emptyForm);
   const [confirm, setConfirm] = useState("");
@@ -31,6 +32,7 @@ export default function RegisterPage() {
       if (form.password !== confirm) throw new Error("The two passwords are not the same");
       const name = `${form.first_name} ${form.last_name}`.trim();
       const { user } = await ask(authClient.signUp.email({ ...form, name }));
+      showAfterReload("Welcome! Your account is ready.");
       // A full page load, so nothing from before the login is shown
       window.location.assign(afterLogin(user));
     });
@@ -70,7 +72,6 @@ export default function RegisterPage() {
         required
       />
 
-      {error && <p role="alert" className="text-sm font-medium text-coral">{t(error)}</p>}
 
       <Button type="submit" size="lg" className="h-10 w-full" disabled={busy}>
         {busy ? t("Please wait...") : t("Register")}

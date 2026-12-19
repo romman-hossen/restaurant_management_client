@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useEffect, useState } from "react";
 import { authClient } from "@/lib/auth-client";
+import { showAfterReload, showError } from "@/lib/notify";
 import { clearToken, LOGIN_ENDED, prepareToken } from "@/lib/token";
 
 // A "context" lets every component read the logged in user.
@@ -43,8 +44,13 @@ export function AuthProvider({ children }) {
   if (userId && readyFor === userId) user = data.user;
 
   async function logout() {
-    await authClient.signOut();
+    const { error } = await authClient.signOut();
+    if (error) {
+      showError("Cannot reach the server. Please try again.");
+      return;
+    }
     clearToken();
+    showAfterReload("You are logged out.");
     // A full page load, so no page that needs a login stays open or remembered
     // eslint-disable-next-line @next/next/no-location-assign-relative-destination
     window.location.assign("/");

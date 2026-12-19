@@ -1,27 +1,34 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import AuthCard from "@/components/AuthCard";
 import Field from "@/components/Field";
 import NextLink from "@/components/NextLink";
 import { Button } from "@/components/ui/button";
 import { afterLogin } from "@/lib/afterLogin";
 import { ask, authClient } from "@/lib/auth-client";
+import { showAfterReload, showInfo } from "@/lib/notify";
 import { useAction } from "@/lib/useAction";
 import { t } from "@/lib/text";
 
 export default function LoginPage() {
-  const { busy, error, run } = useAction();
+  const { busy, run } = useAction();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+
+  // proxy.js sent somebody here from a page that needs a login
+  useEffect(() => {
+    if (window.location.search.includes("next=")) showInfo("Please log in to open this page.");
+  }, []);
 
   function handleSubmit(event) {
     event.preventDefault(); // stop the page from reloading
 
     run(async () => {
       const { user } = await ask(authClient.signIn.email({ email, password }));
+      showAfterReload("Welcome back! You are logged in.");
       // A full page load, so nothing from before the login is shown
       window.location.assign(afterLogin(user));
     });
@@ -52,7 +59,6 @@ export default function LoginPage() {
         </Link>
       </p>
 
-      {error && <p role="alert" className="text-sm font-medium text-coral">{t(error)}</p>}
 
       <Button type="submit" size="lg" className="h-10 w-full" disabled={busy}>
         {busy ? t("Please wait...") : t("Login")}
