@@ -26,8 +26,8 @@ async function request(method, path, body) {
     const token = await getToken();
     response = await send(token);
 
-    // The server refused the token. Ask for a new one and try once more.
-    if (response.status === 401 && token) {
+    // The token was refused or is missing. Ask for a new one and try once more.
+    if (response.status === 401) {
       const newToken = await renewToken();
       if (newToken) response = await send(newToken);
       if (response.status === 401) {

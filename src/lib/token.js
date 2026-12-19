@@ -6,7 +6,7 @@ import { authClient } from "@/lib/auth-client";
 const KEY = "token";
 export const LOGIN_ENDED = "login-ended";
 
-export const readToken = () => sessionStorage.getItem(KEY);
+const readToken = () => sessionStorage.getItem(KEY);
 export const clearToken = () => sessionStorage.removeItem(KEY);
 
 // The middle part of a token is readable: { sub, sid, exp, ... }
