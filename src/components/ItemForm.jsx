@@ -100,11 +100,11 @@ export default function ItemForm({ categories, onSaved }) {
         {image && (
           // A preview of a local file, so next/image is not needed
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={image} alt="Preview" className="h-28 rounded-lg object-cover" />
+          <img src={image} alt={t("Preview")} className="h-28 rounded-lg object-cover" />
         )}
       </div>
 
-      {error && <p className="text-sm font-medium text-coral">{t(error)}</p>}
+      {error && <p role="alert" className="text-sm font-medium text-coral">{t(error)}</p>}
 
       <Button type="submit" className="w-full" disabled={saving}>
         {saving ? t("Saving...") : t("Save to cart")}
