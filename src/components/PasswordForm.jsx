@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { useAuth } from "@/context/AuthContext";
 import { ask, authClient } from "@/lib/auth-client";
 import { useAction } from "@/lib/useAction";
+import { useOnLeave } from "@/lib/useOnLeave";
 import { t } from "@/lib/text";
 
 const emptyForm = { current: "", next: "", confirm: "" };
@@ -15,6 +16,10 @@ export default function PasswordForm() {
   const { busy, error, run } = useAction();
   const [form, setForm] = useState(emptyForm);
   const [done, setDone] = useState(false);
+  useOnLeave(() => {
+    setForm(emptyForm);
+    setDone(false);
+  });
 
   const bind = (field) => ({
     type: "password",
@@ -54,7 +59,7 @@ export default function PasswordForm() {
         {...bind("next")}
       />
       <Field label="Confirm new password" autoComplete="new-password" {...bind("confirm")} />
-      {error && <p className="text-sm font-medium text-coral">{t(error)}</p>}
+      {error && <p role="alert" className="text-sm font-medium text-coral">{t(error)}</p>}
       {done && (
         <p role="status" className="text-sm font-semibold text-ink">
           {t("Password changed. Other devices are logged out.")}

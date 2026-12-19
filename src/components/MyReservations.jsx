@@ -11,12 +11,14 @@ import { patchData } from "@/lib/api";
 import { formatDate, formatTime, today } from "@/lib/format";
 import { useAction } from "@/lib/useAction";
 import { useList } from "@/lib/useList";
+import { useOnLeave } from "@/lib/useOnLeave";
 import { t } from "@/lib/text";
 
 export default function MyReservations() {
   const { items, loading, error, reload } = useList("/reservations/mine");
   const action = useAction();
   const [booked, setBooked] = useState(false);
+  useOnLeave(() => setBooked(false));
 
   const count = (test) => (loading ? undefined : items.filter(test).length);
 
@@ -46,12 +48,14 @@ export default function MyReservations() {
 
       <div className="grid items-start gap-6 lg:grid-cols-2">
         <Card title="Book a table">
-          <ReservationForm
-            onSaved={async () => {
-              setBooked(true);
-              await reload();
-            }}
-          />
+          <div onChange={() => setBooked(false)}>
+            <ReservationForm
+              onSaved={async () => {
+                setBooked(true);
+                await reload();
+              }}
+            />
+          </div>
           {booked && (
             <p role="status" className="mt-4 text-sm font-semibold text-ink">
               {t("Thank you! Your table is requested.")}
@@ -61,7 +65,7 @@ export default function MyReservations() {
 
         <section className="space-y-3">
           <h2 className="text-lg font-bold text-ink">{t("My reservations")}</h2>
-          {action.error && <p className="text-sm font-medium text-coral">{t(action.error)}</p>}
+          {action.error && <p role="alert" className="text-sm font-medium text-coral">{t(action.error)}</p>}
           <ListState
             loading={loading}
             error={error}

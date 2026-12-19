@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { postData } from "@/lib/api";
 import { useAction } from "@/lib/useAction";
 import { useList } from "@/lib/useList";
+import { useOnLeave } from "@/lib/useOnLeave";
 import { t } from "@/lib/text";
 
 const emptyForm = { name: "", email: "", subject: "", message: "" };
@@ -17,6 +18,7 @@ export default function ContactView() {
   const { busy, error, run } = useAction();
   const [form, setForm] = useState(emptyForm);
   const [sent, setSent] = useState(false);
+  useOnLeave(() => setSent(false));
 
   const bind = (field) => ({
     value: form[field],
@@ -64,7 +66,7 @@ export default function ContactView() {
             required
             {...bind("message")}
           />
-          {error && <p className="text-sm font-medium text-coral">{t(error)}</p>}
+          {error && <p role="alert" className="text-sm font-medium text-coral">{t(error)}</p>}
           {sent && (
             <p role="status" className="text-sm font-semibold text-ink">
               {t("Thank you! We got your message.")}
@@ -80,7 +82,7 @@ export default function ContactView() {
         <section className="space-y-4">
           <h2 className="text-xl font-extrabold text-ink">{t("Our Location")}</h2>
           <iframe
-            title="Restaurant location on the map"
+            title={t("Restaurant location on the map")}
             src={`https://www.google.com/maps?q=${encodeURIComponent(settings.address)}&output=embed`}
             loading="lazy"
             className="h-80 w-full rounded-2xl border border-ink/10"
