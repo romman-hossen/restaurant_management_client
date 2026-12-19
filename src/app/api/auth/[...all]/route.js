@@ -9,6 +9,12 @@ async function handler(request) {
       { status: 503 },
     );
   }
+  if (process.env.VERCEL && process.env.BETTER_AUTH_URL.includes("localhost")) {
+    return Response.json(
+      { message: "BETTER_AUTH_URL is still localhost. Use the address of this website." },
+      { status: 503 },
+    );
+  }
   return getAuth().handler(request);
 }
 
