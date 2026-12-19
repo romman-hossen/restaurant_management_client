@@ -12,7 +12,7 @@ export default function CategoryGrid({ categories }) {
             href={`/items?category=${category.id}`}
             className="flex h-full flex-col overflow-hidden rounded-2xl border border-ink/10 bg-card text-center shadow-sm transition-transform hover:-translate-y-1 motion-reduce:transition-none"
           >
-            <span className="flex aspect-[2/1] w-full items-center justify-center bg-sand/30">
+            <span className="flex aspect-[3/2] w-full shrink-0 items-center justify-center overflow-hidden bg-sand/30">
               {category.imageUrl ? (
                 // Links can point to any site, so next/image cannot be used
                 // eslint-disable-next-line @next/next/no-img-element
