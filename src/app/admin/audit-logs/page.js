@@ -13,7 +13,7 @@ import { t } from "@/lib/text";
 const ACTIONS = ["CREATE", "UPDATE", "DELETE", "STATUS_CHANGE"];
 const ENTITIES = ["MenuItem", "Category", "Order", "Reservation", "Customer", "Settings"];
 const noFilter = { user: "", action: "", entity: "", from: "", to: "" };
-const fieldClass = "h-9 w-full rounded-lg border border-input bg-white px-2 text-sm";
+const fieldClass = "h-9 w-full rounded-lg border border-input bg-card px-2 text-sm";
 
 const show = (value) => {
   if (Array.isArray(value)) {
@@ -50,7 +50,7 @@ export default function AuditLogsPage() {
     <>
       <h1 className="text-2xl font-extrabold text-ink">{t("Audit Logs")}</h1>
 
-      <div className="grid grid-cols-2 gap-3 rounded-2xl border border-ink/10 bg-white p-4 shadow-sm lg:grid-cols-5">
+      <div className="grid grid-cols-2 gap-3 rounded-2xl border border-ink/10 bg-card p-4 shadow-sm lg:grid-cols-5">
         <Filter
           id="filterUser"
           label="Admin user"

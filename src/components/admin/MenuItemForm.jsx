@@ -121,7 +121,7 @@ export default function MenuItemForm({ item, categories, onSaved, onClear }) {
           value={form.category}
           onChange={set("category")}
           required
-          className="h-9 w-full rounded-lg border border-input bg-white px-2 text-sm"
+          className="h-9 w-full rounded-lg border border-input bg-card px-2 text-sm"
         >
           <option value="">{t("Choose a category")}</option>
           {categories.map((c) => (
@@ -251,7 +251,7 @@ export default function MenuItemForm({ item, categories, onSaved, onClear }) {
 
       <section className="space-y-2">
         <h3 className="text-sm font-medium">{t("Preview")}</h3>
-        <div className="overflow-hidden rounded-2xl border border-ink/10 bg-white">
+        <div className="overflow-hidden rounded-2xl border border-ink/10 bg-card">
           <div className="flex h-36 items-center justify-center bg-sand/25">
             {preview ? (
               // Links can point to any site, so next/image cannot be used

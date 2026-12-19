@@ -36,8 +36,8 @@ const protections = [
 ];
 
 const themes = [
-  ["default", "Default", "bg-cream"],
-  ["light", "Light", "bg-white"],
+  ["default", "Dark", "bg-[#15141f]"],
+  ["light", "Light", "bg-[#f4f1de]"],
 ];
 
 export default function SettingsForm({ settings }) {
@@ -132,7 +132,7 @@ export default function SettingsForm({ settings }) {
           </ul>
         </Card>
 
-        <Card title="Appearance" text="The background of the dashboard">
+        <Card title="Appearance" text="The colours of the whole website">
           <div className="flex gap-3">
             {themes.map(([value, label, color]) => (
               <button
@@ -156,7 +156,7 @@ export default function SettingsForm({ settings }) {
             aria-label={t("Language")}
             value={form.language}
             onChange={(event) => set("language", event.target.value)}
-            className="h-9 rounded-lg border border-input bg-white px-2 text-sm"
+            className="h-9 rounded-lg border border-input bg-card px-2 text-sm"
           >
             <option value="en">English</option>
             <option value="bn">বাংলা</option>

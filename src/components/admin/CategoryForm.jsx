@@ -76,7 +76,7 @@ export default function CategoryForm({ category, onSaved, onClear }) {
       </div>
 
       <div className="flex items-center gap-3 rounded-xl bg-sand/25 p-3">
-        <span className="flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-white">
+        <span className="flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-card">
           {form.imageUrl ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={form.imageUrl} alt="" className="size-full object-cover" />

@@ -31,7 +31,7 @@ function Sidebar({ open, onToggle }) {
 
   return (
     <aside
-      className={`hidden shrink-0 border-r border-ink/10 bg-white md:block ${open ? "w-60" : "w-16"}`}
+      className={`hidden shrink-0 border-r border-ink/10 bg-card md:block ${open ? "w-60" : "w-16"}`}
     >
       <nav
         aria-label={t("Dashboard")}
@@ -59,13 +59,13 @@ function Sidebar({ open, onToggle }) {
               title={open ? undefined : t(label)}
               aria-label={count > 0 ? t("{0}, {1} new", t(label), count) : t(label)}
               aria-current={active ? "page" : undefined}
-              className={`${rowClass} ${active ? "bg-coral text-white" : "text-ink hover:bg-sand/40"}`}
+              className={`${rowClass} ${active ? "bg-coral text-primary-foreground" : "text-ink hover:bg-sand/40"}`}
             >
               <Icon className="size-4 shrink-0" />
               {open && t(label)}
               {count > 0 && (
                 <span
-                  className={`flex h-5 min-w-5 items-center justify-center rounded-full bg-ink px-1.5 text-[11px] font-bold text-white ${
+                  className={`flex h-5 min-w-5 items-center justify-center rounded-full bg-ink px-1.5 text-[11px] font-bold text-cream ${
                     open ? "ml-auto" : "absolute -top-0.5 right-0"
                   }`}
                 >
@@ -95,12 +95,9 @@ function Sidebar({ open, onToggle }) {
 // behind the round button at the bottom right.
 function Dashboard({ children }) {
   const [open, setOpen] = useState(true);
-  const { theme } = useList("/settings").items;
 
   return (
-    <div
-      className={`flex min-h-[calc(100dvh-5rem)] w-full flex-1 ${theme === "light" ? "bg-white" : ""}`}
-    >
+    <div className="flex min-h-[calc(100dvh-5rem)] w-full flex-1">
       <Sidebar open={open} onToggle={() => setOpen(!open)} />
       <main className="min-w-0 flex-1 px-4 py-6 md:px-8">
         <div className="mx-auto w-full max-w-5xl space-y-5">{children}</div>

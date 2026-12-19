@@ -150,7 +150,7 @@ export default function AdminOrdersPage() {
                   value={order.status}
                   disabled={action.busy || order.nextStatuses.length === 0}
                   onChange={(e) => changeStatus(order, e.target.value)}
-                  className="h-8 rounded-lg border border-input bg-white px-2 text-sm capitalize disabled:opacity-60"
+                  className="h-8 rounded-lg border border-input bg-card px-2 text-sm capitalize disabled:opacity-60"
                 >
                   {[order.status, ...order.nextStatuses].map((option) => (
                     <option key={option} value={option}>

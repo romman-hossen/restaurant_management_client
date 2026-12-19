@@ -119,7 +119,7 @@ export default function AdminReservationsPage() {
                       patchData(`/reservations/${reservation.id}`, { status: event.target.value }),
                     )
                   }
-                  className="h-8 rounded-lg border border-input bg-white px-2 text-sm capitalize disabled:opacity-60"
+                  className="h-8 rounded-lg border border-input bg-card px-2 text-sm capitalize disabled:opacity-60"
                 >
                   {STATUSES.map((option) => (
                     <option key={option} value={option}>

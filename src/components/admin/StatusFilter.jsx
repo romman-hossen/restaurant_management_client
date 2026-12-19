@@ -7,7 +7,7 @@ export default function StatusFilter({ value, onChange, options }) {
       aria-label={t("Status")}
       value={value}
       onChange={(event) => onChange(event.target.value)}
-      className="h-9 rounded-lg border border-input bg-white px-2 text-sm capitalize"
+      className="h-9 rounded-lg border border-input bg-card px-2 text-sm capitalize"
     >
       <option value="">{t("All status")}</option>
       {options.map((option) => (

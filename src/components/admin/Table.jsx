@@ -3,7 +3,7 @@ import { t } from "@/lib/text";
 // A white table that scrolls sideways on small screens
 export default function Table({ columns, children }) {
   return (
-    <div className="overflow-x-auto rounded-2xl border border-ink/10 bg-white shadow-sm">
+    <div className="overflow-x-auto rounded-2xl border border-ink/10 bg-card shadow-sm">
       <table className="w-full min-w-[40rem] text-left text-sm">
         <thead className="border-b border-ink/10 bg-sand/20 text-xs uppercase tracking-wide text-ink/60">
           <tr>
