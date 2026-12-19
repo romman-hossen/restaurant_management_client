@@ -10,6 +10,12 @@ import { patchData, postData } from "@/lib/api";
 import { useAction } from "@/lib/useAction";
 import { t } from "@/lib/text";
 
+const tips = [
+  "Choose a short, clear name.",
+  "A short description helps customers choose.",
+  "Make a category inactive to hide it without deleting it.",
+];
+
 // Adds a new category, or edits "category" when one is given.
 export default function CategoryForm({ category, onSaved, onClear }) {
   const { busy, error, run } = useAction();
@@ -83,6 +89,17 @@ export default function CategoryForm({ category, onSaved, onClear }) {
           <Badge value={form.isActive ? "active" : "inactive"} />
         </div>
       </div>
+
+      {!category && (
+        <section className="text-sm text-ink/70">
+          <h3 className="font-bold text-ink">{t("Tips")}</h3>
+          <ul className="mt-1 list-disc space-y-1 pl-4">
+            {tips.map((tip) => (
+              <li key={tip}>{t(tip)}</li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {error && <p className="text-sm font-medium text-coral">{t(error)}</p>}
       <div className="flex gap-2">
