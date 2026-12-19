@@ -5,11 +5,15 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --color-cream: #f4f1de;
-  --color-coral: #e07a5f;
-  --color-ink: #3d405b;
-  --color-sage: #81b29a;
-  --color-sand: #f2cc8f;
+  /* Our own names for the shadcn colours, so they follow the theme */
+  --color-cream: var(--background);
+  --color-ink: var(--foreground);
+  --color-coral: var(--primary);
+  --color-sage: var(--secondary);
+  --color-sand: var(--accent);
+  --color-gold: #f2cc8f;
+  --color-hero: var(--hero);
+  --color-hero-foreground: #f4f1de;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
@@ -54,6 +58,8 @@
 }
 
 :root {
+  color-scheme: light;
+  --hero: #3d405b;
   --background: #f4f1de;
   --foreground: #3d405b;
   --card: #ffffff;
@@ -89,37 +95,39 @@
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  color-scheme: dark;
+  --hero: #2a2840;
+  --background: #15141f;
+  --foreground: #f4f1de;
+  --card: #1f1e2d;
+  --card-foreground: #f4f1de;
+  --popover: #242335;
+  --popover-foreground: #f4f1de;
+  --primary: #f08a6b;
+  --primary-foreground: #20110c;
+  --secondary: #81b29a;
+  --secondary-foreground: #10201a;
+  --muted: #2a293b;
+  --muted-foreground: #aaa7b9;
+  --accent: #8a6233;
+  --accent-foreground: #f4f1de;
+  --destructive: #ff7b72;
+  --border: #f4f1de24;
+  --input: #f4f1de33;
+  --ring: #f08a6b;
+  --chart-1: #f08a6b;
+  --chart-2: #81b29a;
+  --chart-3: #f2cc8f;
+  --chart-4: #8f93c9;
+  --chart-5: #c98fb4;
+  --sidebar: #1f1e2d;
+  --sidebar-foreground: #f4f1de;
+  --sidebar-primary: #f08a6b;
+  --sidebar-primary-foreground: #20110c;
+  --sidebar-accent: #2a293b;
+  --sidebar-accent-foreground: #f4f1de;
+  --sidebar-border: #f4f1de24;
+  --sidebar-ring: #f08a6b;
 }
 
 @layer base {
@@ -132,4 +140,9 @@
   html {
     @apply font-sans;
   }
+}
+
+/* Bangla letters are taller, so the big headings need more room */
+:lang(bn) :is(h1, h2) {
+  line-height: 1.3;
 }

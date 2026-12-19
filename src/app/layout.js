@@ -3,7 +3,7 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { AuthProvider } from "@/context/AuthContext";
-import LanguageProvider from "@/context/LanguageProvider";
+import LookProvider from "@/context/LookProvider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -20,19 +20,22 @@ export const metadata = {
   description: "Order your favourite food",
 };
 
+export const viewport = { themeColor: "#15141f" };
+
 export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} dark h-full antialiased`}
+      suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col">
         <AuthProvider>
-          <LanguageProvider>
+          <LookProvider>
             <Navbar />
             <div className="flex flex-1 flex-col">{children}</div>
             <Footer />
-          </LanguageProvider>
+          </LookProvider>
         </AuthProvider>
       </body>
     </html>

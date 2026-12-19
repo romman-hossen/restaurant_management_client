@@ -1,6 +1,6 @@
 import bangla from "@/lib/bangla";
 
-// The language of the whole website. LanguageProvider changes it and then draws
+// The language of the whole website. LookProvider changes it and then draws
 // every page again, so t() can be used anywhere.
 let language = "en";
 
