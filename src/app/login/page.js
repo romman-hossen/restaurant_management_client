@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import AuthCard from "@/components/AuthCard";
 import Field from "@/components/Field";
+import NextLink from "@/components/NextLink";
 import { Button } from "@/components/ui/button";
 import { afterLogin } from "@/lib/afterLogin";
 import { ask, authClient } from "@/lib/auth-client";
@@ -51,7 +52,7 @@ export default function LoginPage() {
         </Link>
       </p>
 
-      {error && <p className="text-sm font-medium text-coral">{t(error)}</p>}
+      {error && <p role="alert" className="text-sm font-medium text-coral">{t(error)}</p>}
 
       <Button type="submit" size="lg" className="h-10 w-full" disabled={busy}>
         {busy ? t("Please wait...") : t("Login")}
@@ -59,9 +60,7 @@ export default function LoginPage() {
 
       <p className="text-center text-sm text-ink/60">
         {t("New here?")}{" "}
-        <Link href="/register" className="font-semibold text-coral">
-          {t("Create an account")}
-        </Link>
+        <NextLink href="/register">{t("Create an account")}</NextLink>
       </p>
     </AuthCard>
   );
