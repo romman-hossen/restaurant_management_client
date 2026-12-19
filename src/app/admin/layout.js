@@ -35,7 +35,7 @@ function Sidebar({ open, onToggle }) {
     >
       <nav
         aria-label={t("Dashboard")}
-        className="sticky top-20 max-h-[calc(100dvh-5rem)] space-y-1 overflow-y-auto p-3"
+        className="sticky top-16 max-h-[calc(100dvh-4rem)] space-y-1 overflow-y-auto p-3"
       >
         <button
           type="button"
@@ -97,7 +97,7 @@ function Dashboard({ children }) {
   const [open, setOpen] = useState(true);
 
   return (
-    <div className="flex min-h-[calc(100dvh-5rem)] w-full flex-1">
+    <div className="flex min-h-[calc(100dvh-4rem)] w-full flex-1">
       <Sidebar open={open} onToggle={() => setOpen(!open)} />
       <main className="min-w-0 flex-1 px-4 py-6 md:px-8">
         <div className="mx-auto w-full max-w-5xl space-y-5">{children}</div>

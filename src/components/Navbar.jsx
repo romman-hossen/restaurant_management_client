@@ -14,7 +14,7 @@ import { t } from "@/lib/text";
 // Computers: the links sit in the top bar.
 function NavLinks({ pathname, user }) {
   return (
-    <ul className="hidden items-center justify-center lg:flex">
+    <ul className="hidden items-center justify-center gap-1 lg:flex xl:gap-1.5">
       {navLinksFor(user).map(({ href, label, match }) => {
         const active = isActive(match ?? href, pathname);
 
@@ -23,8 +23,8 @@ function NavLinks({ pathname, user }) {
             <Link
               href={href}
               aria-current={active ? "page" : undefined}
-              className={`whitespace-nowrap rounded-md px-2 py-2 text-sm xl:px-2.5 font-medium transition-colors hover:bg-sand/50 ${
-                active ? "bg-sand/60 text-coral" : "text-ink"
+              className={`block whitespace-nowrap rounded-full px-2 py-1.5 text-sm font-medium transition-colors xl:px-3 ${
+                active ? "bg-coral/15 text-coral" : "text-ink hover:text-coral"
               }`}
             >
               {t(label)}
@@ -44,17 +44,17 @@ export default function Navbar() {
   return (
     <>
       <header className="sticky top-0 z-40 border-b border-ink/10 bg-cream/90 backdrop-blur">
-        <nav className="mx-auto w-full max-w-7xl px-4">
-          <div className="grid min-h-20 grid-cols-[1fr_auto] items-center justify-center gap-x-3 lg:grid-cols-[1fr_auto_1fr]">
+        <nav className="mx-auto w-full max-w-6xl px-4">
+          <div className="grid min-h-16 grid-cols-[1fr_auto] items-center justify-center gap-x-3 lg:grid-cols-[1fr_auto_1fr]">
             <Link
               href="/"
               aria-label="HungryMania home"
-              className="flex shrink-0 items-center justify-self-start py-2"
+              className="flex shrink-0 items-center justify-self-start"
             >
               <Logo
                 light={{ src: "/LOGO-nav.webp", width: 1692, height: 513 }}
                 dark={{ src: "/logo-dark.webp", width: 900, height: 273, preload: true }}
-                className="h-10 w-auto sm:h-12"
+                className="h-9 w-auto sm:h-10"
               />
             </Link>
 
