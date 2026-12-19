@@ -7,6 +7,12 @@ import { setLanguage } from "@/lib/text";
 const LANGUAGE = "language";
 const THEME = "theme";
 
+// The next page load starts with this look
+export function rememberLook({ language, theme }) {
+  localStorage.setItem(LANGUAGE, language);
+  localStorage.setItem(THEME, theme);
+}
+
 // The site is dark unless an admin picked "light"
 const applyTheme = (theme) =>
   document.documentElement.classList.toggle("dark", theme !== "light");
@@ -27,8 +33,7 @@ export default function LookProvider({ children }) {
     apply(localStorage.getItem(LANGUAGE) === "bn" ? "bn" : "en", localStorage.getItem(THEME));
     getData("/settings")
       .then((settings) => {
-        localStorage.setItem(LANGUAGE, settings.language);
-        localStorage.setItem(THEME, settings.theme);
+        rememberLook(settings);
         // Drawing again would empty a form that somebody is filling in
         const typing = document.activeElement?.matches("input, textarea, select");
         if (!typing) apply(settings.language, settings.theme);

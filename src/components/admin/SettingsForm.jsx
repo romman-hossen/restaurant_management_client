@@ -7,7 +7,9 @@ import Field from "@/components/Field";
 import PasswordForm from "@/components/PasswordForm";
 import Switch from "@/components/Switch";
 import { Button } from "@/components/ui/button";
+import { rememberLook } from "@/context/LookProvider";
 import { patchData } from "@/lib/api";
+import { showAfterReload } from "@/lib/notify";
 import { useAction } from "@/lib/useAction";
 import { t } from "@/lib/text";
 
@@ -41,7 +43,7 @@ const themes = [
 ];
 
 export default function SettingsForm({ settings }) {
-  const { busy, error, run } = useAction();
+  const { busy, run } = useAction();
   const [edits, setEdits] = useState({}); // only what was changed
   const form = { ...settings, ...edits };
 
@@ -55,7 +57,9 @@ export default function SettingsForm({ settings }) {
     event.preventDefault();
     run(async () => {
       await patchData("/settings", edits);
+      rememberLook(form);
       // The menu, the footer and the theme read the settings when they load
+      showAfterReload("Settings saved");
       window.location.reload();
     });
   }
@@ -163,7 +167,6 @@ export default function SettingsForm({ settings }) {
           </select>
         </Card>
 
-        {error && <p role="alert" className="text-sm font-medium text-coral">{t(error)}</p>}
         <div className="flex gap-2">
           <Button type="submit" disabled={busy || Object.keys(edits).length === 0}>
             {busy ? t("Saving...") : t("Save changes")}
