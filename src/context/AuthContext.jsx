@@ -10,7 +10,8 @@ const AuthContext = createContext(null);
 export function AuthProvider({ children }) {
   const { data, isPending, refetch } = authClient.useSession();
   const sessionId = data?.session.id;
-  // The login that the saved token belongs to
+  const userId = data?.user.id;
+  // The user that the saved token belongs to
   const [readyFor, setReadyFor] = useState(null);
 
   useEffect(() => {
@@ -23,11 +24,11 @@ export function AuthProvider({ children }) {
     let current = true;
     prepareToken(sessionId)
       .catch(() => {}) // the next request tries again
-      .then(() => current && setReadyFor(sessionId));
+      .then(() => current && setReadyFor(userId));
     return () => {
       current = false;
     };
-  }, [sessionId, isPending]);
+  }, [sessionId, userId, isPending]);
 
   // The restaurant server refused the token: look again who is logged in
   useEffect(() => {
@@ -39,7 +40,7 @@ export function AuthProvider({ children }) {
   // undefined: not known yet, null: nobody is logged in
   let user;
   if (!isPending) user = data ? undefined : null;
-  if (sessionId && readyFor === sessionId) user = data.user;
+  if (userId && readyFor === userId) user = data.user;
 
   async function logout() {
     await authClient.signOut();
