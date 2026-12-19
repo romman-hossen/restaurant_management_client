@@ -1,57 +1,53 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useState } from "react";
-import { getData, postData } from "@/lib/api";
-import { clearSession, readSession, SESSION_ENDED, writeSession } from "@/lib/session";
+import { createContext, useContext, useEffect, useState } from "react";
+import { authClient } from "@/lib/auth-client";
+import { clearToken, LOGIN_ENDED, prepareToken } from "@/lib/token";
 
 // A "context" lets every component read the logged in user.
 const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
-  // undefined: not known yet, null: nobody is logged in
-  const [user, setUser] = useState(undefined);
+  const { data, isPending, refetch } = authClient.useSession();
+  const sessionId = data?.session.id;
+  // The login that the saved token belongs to
+  const [readyFor, setReadyFor] = useState(null);
 
-  // After login, sign up or a new password: { user, token }
-  const startSession = useCallback((session) => {
-    writeSession(session);
-    setUser(session.user);
-  }, []);
-
-  const updateUser = useCallback((newUser) => {
-    const session = readSession();
-    if (!session) return; // logged out in the meantime
-    writeSession({ ...session, user: newUser });
-    setUser(newUser);
-  }, []);
-
-  // When the page opens, check if somebody was logged in before
   useEffect(() => {
-    const handleEnd = () => setUser(null);
-    // Somebody logged in or out in another tab
-    const handleOtherTab = () => setUser(readSession()?.user ?? null);
-    window.addEventListener(SESSION_ENDED, handleEnd);
-    window.addEventListener("storage", handleOtherTab);
+    if (isPending) return;
+    if (!sessionId) {
+      clearToken();
+      return;
+    }
 
-    const session = readSession();
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setUser(session?.user ?? null);
-    // The role may have changed since the last visit
-    if (session) getData("/auth/me").then(updateUser).catch(() => {});
-
+    let current = true;
+    prepareToken(sessionId)
+      .catch(() => {}) // the next request tries again
+      .then(() => current && setReadyFor(sessionId));
     return () => {
-      window.removeEventListener(SESSION_ENDED, handleEnd);
-      window.removeEventListener("storage", handleOtherTab);
+      current = false;
     };
-  }, [updateUser]);
+  }, [sessionId, isPending]);
+
+  // The restaurant server refused the token: look again who is logged in
+  useEffect(() => {
+    const check = () => refetch();
+    window.addEventListener(LOGIN_ENDED, check);
+    return () => window.removeEventListener(LOGIN_ENDED, check);
+  }, [refetch]);
+
+  // undefined: not known yet, null: nobody is logged in
+  let user;
+  if (!isPending) user = data ? undefined : null;
+  if (sessionId && readyFor === sessionId) user = data.user;
 
   async function logout() {
-    // Log out here even if the server cannot be reached
-    await postData("/auth/logout").catch(() => {});
-    clearSession();
+    await authClient.signOut();
+    clearToken();
   }
 
   return (
-    <AuthContext.Provider value={{ user, startSession, updateUser, logout }}>
+    <AuthContext.Provider value={{ user, refresh: refetch, logout }}>
       {children}
     </AuthContext.Provider>
   );
