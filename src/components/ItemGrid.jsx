@@ -5,6 +5,7 @@ import { Rating } from "@/components/Rating";
 import { Button } from "@/components/ui/button";
 import { addToCart, lineKey, useCart } from "@/lib/cart";
 import { formatPrice, imageSrc } from "@/lib/format";
+import { showSuccess } from "@/lib/notify";
 import { t } from "@/lib/text";
 
 // The price of a card, the choice of size and the "Add to cart" button
@@ -43,7 +44,10 @@ function BuyBox({ item }) {
         size="sm"
         className="w-full"
         disabled={!item.isAvailable || !(price > 0)}
-        onClick={() => addToCart(item, variant)}
+        onClick={() => {
+          addToCart(item, variant);
+          showSuccess("Added to your cart");
+        }}
       >
         {label}
       </Button>

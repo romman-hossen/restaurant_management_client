@@ -8,6 +8,7 @@ import { useAuth } from "@/context/AuthContext";
 import { postData } from "@/lib/api";
 import { checkLines, clearCart, setQuantity, useCart } from "@/lib/cart";
 import { formatPrice, fullName, imageSrc, paymentMethods } from "@/lib/format";
+import { showError, showSuccess } from "@/lib/notify";
 import { useList } from "@/lib/useList";
 import { t } from "@/lib/text";
 
@@ -25,7 +26,6 @@ export default function CartView() {
   const customerName = typedName ?? (user ? fullName(user) : "");
   const phone = typedPhone ?? user?.phone_number ?? "";
   const [paymentMethod, setPaymentMethod] = useState("cash");
-  const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
   const [placed, setPlaced] = useState(null);
 
@@ -39,7 +39,6 @@ export default function CartView() {
 
   async function handleSubmit(event) {
     event.preventDefault();
-    setError("");
     setSaving(true);
 
     try {
@@ -55,8 +54,9 @@ export default function CartView() {
       });
       setPlaced(order);
       clearCart();
+      showSuccess("Order placed");
     } catch (err) {
-      setError(err.message);
+      showError(err.message);
       await menu.reload(); // show which line changed
     }
 
@@ -197,8 +197,8 @@ export default function CartView() {
               ))}
             </Field>
 
-            {(error || menu.error) && (
-              <p role="alert" className="text-sm font-medium text-coral">{t(error || menu.error)}</p>
+            {menu.error && (
+              <p role="alert" className="text-sm font-medium text-coral">{t(menu.error)}</p>
             )}
 
             <Button type="submit" className="w-full" disabled={saving || blocked}>
