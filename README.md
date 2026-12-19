@@ -77,4 +77,4 @@ Add these to the Vercel project, then deploy again:
 | `NEXT_PUBLIC_API_URL` | address of the deployed restaurant server          |
 | `MONGO_URI`           | the same database as the server                    |
 | `BETTER_AUTH_URL`     | address of this website, also set on the server    |
-| `BETTER_AUTH_SECRET`  | random text of at least 32 characters              |
+| `BETTER_AUTH_SECRET`  | the same text as in your local `.env`, because both use the same database |

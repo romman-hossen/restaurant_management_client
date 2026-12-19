@@ -59,10 +59,13 @@ npm run make-admin -- apnar@email.com
 | Server | `BETTER_AUTH_URL` | client-এর live ঠিকানা |
 | Client | `MONGO_URI` | server-এর মতো একই লিংক |
 | Client | `BETTER_AUTH_URL` | client-এর নিজের live ঠিকানা |
-| Client | `BETTER_AUTH_SECRET` | অন্তত ৩২ অক্ষরের গোপন লেখা |
+| Client | `BETTER_AUTH_SECRET` | নিজের কম্পিউটারের `.env`-এ যেটা আছে, হুবহু সেটাই |
 | Client | `NEXT_PUBLIC_API_URL` | server-এর live ঠিকানা |
 
 বসানোর পর দুটো project-ই আবার deploy করতে হয়।
+
+`BETTER_AUTH_SECRET` দুই জায়গায় আলাদা হলে লগইনের token বানানো যাবে না, কারণ local আর
+live একই database ব্যবহার করে, আর token-এর চাবি ওই secret দিয়ে তালা দেওয়া থাকে।
 
 ## কোডে কী কোথায়
 
