@@ -29,7 +29,9 @@ export default function LookProvider({ children }) {
       .then((settings) => {
         localStorage.setItem(LANGUAGE, settings.language);
         localStorage.setItem(THEME, settings.theme);
-        apply(settings.language, settings.theme);
+        // Drawing again would empty a form that somebody is filling in
+        const typing = document.activeElement?.matches("input, textarea, select");
+        if (!typing) apply(settings.language, settings.theme);
       })
       .catch(() => {}); // keep the remembered look
   }, []);

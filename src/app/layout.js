@@ -30,6 +30,12 @@ export default function RootLayout({ children }) {
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col">
+        {/* Before anything is drawn, so a light site does not start dark */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `if (localStorage.getItem("theme") === "light") document.documentElement.classList.remove("dark")`,
+          }}
+        />
         <AuthProvider>
           <LookProvider>
             <Navbar />

@@ -66,7 +66,7 @@
   --card-foreground: #3d405b;
   --popover: #ffffff;
   --popover-foreground: #3d405b;
-  --primary: #e07a5f;
+  --primary: #b04a30; /* dark enough to read on white and cream */
   --primary-foreground: #ffffff;
   --secondary: #81b29a;
   --secondary-foreground: #ffffff;
@@ -77,7 +77,7 @@
   --destructive: oklch(0.577 0.245 27.325);
   --border: #3d405b26;
   --input: #3d405b33;
-  --ring: #e07a5f;
+  --ring: #b04a30;
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
