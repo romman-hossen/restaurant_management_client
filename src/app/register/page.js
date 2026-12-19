@@ -1,12 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useState } from "react";
 import AuthCard from "@/components/AuthCard";
 import Field from "@/components/Field";
 import { Button } from "@/components/ui/button";
-import { useAuth } from "@/context/AuthContext";
 import { afterLogin } from "@/lib/afterLogin";
 import { ask, authClient } from "@/lib/auth-client";
 import { useAction } from "@/lib/useAction";
@@ -16,8 +14,6 @@ import { t } from "@/lib/text";
 const emptyForm = { first_name: "", last_name: "", email: "", phone_number: "", password: "" };
 
 export default function RegisterPage() {
-  const router = useRouter();
-  const { refresh } = useAuth();
   const { busy, error, run } = useAction();
 
   const [form, setForm] = useState(emptyForm);
@@ -35,8 +31,8 @@ export default function RegisterPage() {
       if (form.password !== confirm) throw new Error("The two passwords are not the same");
       const name = `${form.first_name} ${form.last_name}`.trim();
       const { user } = await ask(authClient.signUp.email({ ...form, name }));
-      await refresh();
-      router.push(afterLogin(user));
+      // A full page load, so nothing from before the login is shown
+      window.location.assign(afterLogin(user));
     });
   }
 
@@ -76,7 +72,7 @@ export default function RegisterPage() {
 
       {error && <p className="text-sm font-medium text-coral">{t(error)}</p>}
 
-      <Button type="submit" className="w-full" disabled={busy}>
+      <Button type="submit" size="lg" className="h-10 w-full" disabled={busy}>
         {busy ? t("Please wait...") : t("Register")}
       </Button>
 

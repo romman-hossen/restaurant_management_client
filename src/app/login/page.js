@@ -1,20 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useState } from "react";
 import AuthCard from "@/components/AuthCard";
 import Field from "@/components/Field";
 import { Button } from "@/components/ui/button";
-import { useAuth } from "@/context/AuthContext";
 import { afterLogin } from "@/lib/afterLogin";
 import { ask, authClient } from "@/lib/auth-client";
 import { useAction } from "@/lib/useAction";
 import { t } from "@/lib/text";
 
 export default function LoginPage() {
-  const router = useRouter();
-  const { refresh } = useAuth();
   const { busy, error, run } = useAction();
 
   const [email, setEmail] = useState("");
@@ -25,8 +21,8 @@ export default function LoginPage() {
 
     run(async () => {
       const { user } = await ask(authClient.signIn.email({ email, password }));
-      await refresh();
-      router.push(afterLogin(user));
+      // A full page load, so nothing from before the login is shown
+      window.location.assign(afterLogin(user));
     });
   }
 
@@ -57,7 +53,7 @@ export default function LoginPage() {
 
       {error && <p className="text-sm font-medium text-coral">{t(error)}</p>}
 
-      <Button type="submit" className="w-full" disabled={busy}>
+      <Button type="submit" size="lg" className="h-10 w-full" disabled={busy}>
         {busy ? t("Please wait...") : t("Login")}
       </Button>
 

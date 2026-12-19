@@ -62,6 +62,9 @@ The server README explains how to make the first admin.
 3. Every request to the restaurant server sends it as `Authorization: Bearer ...`
    (`src/lib/api.js`). After 15 minutes a new one is fetched by itself.
 
+Without a login only the home page, login, register, forgot password and contact
+open. `src/proxy.js` sends every other page to `/login` and back again after it.
+
 ## Language
 
 An admin picks English or Bangla on the Settings page. In the code a text is

@@ -44,6 +44,9 @@ export function AuthProvider({ children }) {
   async function logout() {
     await authClient.signOut();
     clearToken();
+    // A full page load, so no page that needs a login stays open or remembered
+    // eslint-disable-next-line @next/next/no-location-assign-relative-destination
+    window.location.assign("/");
   }
 
   return (
