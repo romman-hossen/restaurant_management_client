@@ -101,7 +101,7 @@ export default function CategoryForm({ category, onSaved, onClear }) {
         </section>
       )}
 
-      {error && <p className="text-sm font-medium text-coral">{t(error)}</p>}
+      {error && <p role="alert" className="text-sm font-medium text-coral">{t(error)}</p>}
       <div className="flex gap-2">
         <Button type="submit" className="flex-1" disabled={busy}>
           {busy ? t("Saving...") : category ? t("Save changes") : t("Create category")}

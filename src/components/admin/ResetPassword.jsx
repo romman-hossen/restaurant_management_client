@@ -37,7 +37,7 @@ export default function ResetPassword({ customer }) {
         }}
         required
       />
-      {error && <p className="text-sm font-medium text-coral">{t(error)}</p>}
+      {error && <p role="alert" className="text-sm font-medium text-coral">{t(error)}</p>}
       {done && (
         <p role="status" className="text-sm font-semibold text-ink">
           {t("Password changed. Their older logins are closed.")}

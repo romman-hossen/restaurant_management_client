@@ -50,7 +50,7 @@ export default function CustomerForm({ onSaved }) {
         {...bind("password")}
         autoComplete="new-password"
       />
-      {error && <p className="text-sm font-medium text-coral">{t(error)}</p>}
+      {error && <p role="alert" className="text-sm font-medium text-coral">{t(error)}</p>}
       <Button type="submit" className="w-full" disabled={busy}>
         {busy ? t("Saving...") : t("Add customer")}
       </Button>

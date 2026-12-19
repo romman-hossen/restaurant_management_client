@@ -65,7 +65,7 @@ export default function AdminCartPage() {
         </Dialog>
       </div>
 
-      {error && <p className="text-sm font-medium text-coral">{t(error)}</p>}
+      {error && <p role="alert" className="text-sm font-medium text-coral">{t(error)}</p>}
       <ListState
         loading={menu.loading}
         error={menu.error}

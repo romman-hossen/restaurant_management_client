@@ -163,7 +163,7 @@ export default function SettingsForm({ settings }) {
           </select>
         </Card>
 
-        {error && <p className="text-sm font-medium text-coral">{t(error)}</p>}
+        {error && <p role="alert" className="text-sm font-medium text-coral">{t(error)}</p>}
         <div className="flex gap-2">
           <Button type="submit" disabled={busy || Object.keys(edits).length === 0}>
             {busy ? t("Saving...") : t("Save changes")}

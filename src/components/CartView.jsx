@@ -198,7 +198,7 @@ export default function CartView() {
             </Field>
 
             {(error || menu.error) && (
-              <p className="text-sm font-medium text-coral">{t(error || menu.error)}</p>
+              <p role="alert" className="text-sm font-medium text-coral">{t(error || menu.error)}</p>
             )}
 
             <Button type="submit" className="w-full" disabled={saving || blocked}>

@@ -51,7 +51,7 @@ function StarButtons({ item, onSaved }) {
           ))}
         </span>
       </div>
-      {error && <p className="text-xs font-medium text-coral">{t(error)}</p>}
+      {error && <p role="alert" className="text-xs font-medium text-coral">{t(error)}</p>}
     </li>
   );
 }

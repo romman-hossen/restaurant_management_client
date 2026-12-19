@@ -85,7 +85,7 @@ export default function AdminReservationsPage() {
         <StatusFilter value={status} onChange={setStatus} options={STATUSES} />
       </div>
 
-      {action.error && <p className="text-sm font-medium text-coral">{t(action.error)}</p>}
+      {action.error && <p role="alert" className="text-sm font-medium text-coral">{t(action.error)}</p>}
       <ListState
         loading={reservations.loading}
         error={reservations.error}

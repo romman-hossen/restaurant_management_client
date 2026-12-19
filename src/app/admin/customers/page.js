@@ -82,7 +82,7 @@ export default function AdminCustomersPage() {
       />
 
       <SearchBox value={search} onChange={setSearch} label="Search customers" />
-      {action.error && <p className="text-sm font-medium text-coral">{t(action.error)}</p>}
+      {action.error && <p role="alert" className="text-sm font-medium text-coral">{t(action.error)}</p>}
       <ListState
         loading={customers.loading}
         error={customers.error}

@@ -62,7 +62,7 @@ export default function AdminCategoriesPage() {
       />
 
       <SearchBox value={search} onChange={setSearch} label="Search categories" />
-      {action.error && <p className="text-sm font-medium text-coral">{t(action.error)}</p>}
+      {action.error && <p role="alert" className="text-sm font-medium text-coral">{t(action.error)}</p>}
       <ListState
         loading={categories.loading}
         error={categories.error}

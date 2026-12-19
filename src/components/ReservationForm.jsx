@@ -72,7 +72,7 @@ export default function ReservationForm({ reservation, blank, onSaved }) {
         <Field label="Guests" type="number" min={1} max={20} required {...bind("guests")} />
       </div>
       <Field label="Note (optional)" as="textarea" maxLength={300} {...bind("note")} />
-      {error && <p className="text-sm font-medium text-coral">{t(error)}</p>}
+      {error && <p role="alert" className="text-sm font-medium text-coral">{t(error)}</p>}
       <Button type="submit" className="w-full" disabled={busy}>
         {busy ? t("Please wait...") : reservation ? t("Save changes") : t("Book table")}
       </Button>

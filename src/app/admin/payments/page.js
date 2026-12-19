@@ -58,7 +58,7 @@ export default function AdminPaymentsPage() {
         />
       </div>
 
-      {action.error && <p className="text-sm font-medium text-coral">{t(action.error)}</p>}
+      {action.error && <p role="alert" className="text-sm font-medium text-coral">{t(action.error)}</p>}
       <ListState
         loading={orders.loading}
         error={orders.error}
