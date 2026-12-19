@@ -23,19 +23,19 @@ export default function Home() {
   return (
     <main>
       <section
-        className="bg-ink bg-cover bg-center text-cream"
+        className="bg-hero bg-cover bg-center text-hero-foreground"
         style={{
-          backgroundImage: `linear-gradient(rgb(61 64 91 / 0.8), rgb(61 64 91 / 0.8)), url(${HERO})`,
+          backgroundImage: `linear-gradient(rgb(21 20 31 / 0.72), rgb(21 20 31 / 0.86)), url(${HERO})`,
         }}
       >
         <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:py-24">
-          <p className="text-sm font-bold uppercase tracking-widest text-sand">
+          <p className="text-sm font-bold uppercase tracking-widest text-gold">
             {t("Welcome to HungryMania")}
           </p>
           <h1 className="mt-3 max-w-2xl text-4xl font-extrabold text-balance sm:text-6xl">
             {t("Delicious food, fresh from our kitchen")}
           </h1>
-          <p className="mt-4 max-w-lg text-cream/85">
+          <p className="mt-4 max-w-lg text-hero-foreground/85">
             {t("Order your favourite meal online or book a table and enjoy it with us.")}
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
@@ -44,7 +44,7 @@ export default function Home() {
                 {user === null ? t("Login to Order") : t("Order Food")}
               </Link>
             </Button>
-            <Button size="lg" variant="outline" className="text-ink" asChild>
+            <Button size="lg" variant="outline" className="border-white/40 bg-black/30 text-hero-foreground hover:bg-black/50 hover:text-hero-foreground dark:border-white/40 dark:bg-black/30 dark:hover:bg-black/50" asChild>
               <Link href="/menu">{t("See the menu")}</Link>
             </Button>
           </div>
@@ -65,7 +65,7 @@ export default function Home() {
               <li key={title}>
                 <Link
                   href={href}
-                  className="block h-full rounded-2xl border border-ink/10 bg-white p-5 text-center shadow-sm hover:border-coral"
+                  className="block h-full rounded-2xl border border-ink/10 bg-card p-5 text-center shadow-sm hover:border-coral"
                 >
                   <Icon className="mx-auto size-8 text-coral" />
                   <h3 className="mt-3 font-bold text-ink">{t(title)}</h3>

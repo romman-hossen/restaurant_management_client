@@ -10,7 +10,7 @@ export default function CategoryGrid({ categories }) {
         <li key={category.id}>
           <Link
             href={`/items?category=${category.id}`}
-            className="flex h-full flex-col overflow-hidden rounded-2xl border border-ink/10 bg-white text-center shadow-sm transition-transform hover:-translate-y-1 motion-reduce:transition-none"
+            className="flex h-full flex-col overflow-hidden rounded-2xl border border-ink/10 bg-card text-center shadow-sm transition-transform hover:-translate-y-1 motion-reduce:transition-none"
           >
             <span className="flex aspect-[2/1] w-full items-center justify-center bg-sand/30">
               {category.imageUrl ? (

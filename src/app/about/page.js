@@ -38,7 +38,7 @@ function Cards({ items, className }) {
       {items.map(({ icon: Icon, title, text }) => (
         <li
           key={title}
-          className="rounded-2xl border border-ink/10 bg-white p-6 text-center shadow-sm"
+          className="rounded-2xl border border-ink/10 bg-card p-6 text-center shadow-sm"
         >
           <Icon className="mx-auto size-8 text-coral" />
           <h3 className="mt-3 font-bold text-ink"><T>{title}</T></h3>

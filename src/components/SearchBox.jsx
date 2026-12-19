@@ -12,7 +12,7 @@ export default function SearchBox({ value, onChange, label }) {
         placeholder={`${t(label)}...`}
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        className="bg-white pl-9"
+        className="bg-card pl-9"
       />
     </div>
   );

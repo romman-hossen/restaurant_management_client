@@ -32,7 +32,7 @@ export default function MobileMenu({ pathname, user }) {
       </Dialog.Trigger>
 
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-50 bg-ink/40 backdrop-blur-sm duration-300 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0 motion-reduce:animate-none lg:hidden" />
+        <Dialog.Overlay className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm duration-300 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0 motion-reduce:animate-none lg:hidden" />
         <Dialog.Content
           aria-describedby={undefined}
           className="fixed inset-x-0 bottom-0 z-50 max-h-[85dvh] overflow-y-auto rounded-t-3xl bg-cream px-5 pt-3 pb-6 shadow-2xl duration-300 ease-out data-open:animate-in data-open:slide-in-from-bottom data-closed:animate-out data-closed:slide-out-to-bottom motion-reduce:animate-none lg:hidden"
@@ -71,7 +71,7 @@ export default function MobileMenu({ pathname, user }) {
                         onClick={() => setOpen(false)}
                         aria-current={active ? "page" : undefined}
                         className={`block rounded-xl px-4 py-3 text-base font-semibold ${
-                          active ? "bg-coral text-white" : "bg-white text-ink"
+                          active ? "bg-coral text-primary-foreground" : "bg-card text-ink"
                         }`}
                       >
                         {t(label)}

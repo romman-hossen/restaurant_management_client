@@ -25,7 +25,7 @@ export default function Field({ label, hint, as, className, children, ...rest })
       {as === "select" ? (
         <select
           id={id}
-          className="h-9 w-full rounded-lg border border-input bg-white px-2 text-sm"
+          className="h-9 w-full rounded-lg border border-input bg-card px-2 text-sm"
           {...props}
         >
           {children}

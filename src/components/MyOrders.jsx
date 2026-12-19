@@ -65,7 +65,7 @@ export default function MyOrders() {
 
       <ul className="grid items-start gap-4 md:grid-cols-2">
         {found.map((order) => (
-          <li key={order.id} className="rounded-2xl border border-ink/10 bg-white p-5 shadow-sm">
+          <li key={order.id} className="rounded-2xl border border-ink/10 bg-card p-5 shadow-sm">
             <div className="mb-3 flex items-start justify-between gap-3">
               <div>
                 <h2 className="font-bold text-ink">{t("Order #{0}", order.number)}</h2>

@@ -72,7 +72,7 @@ export default function MyReservations() {
             {items.map((reservation) => (
               <li
                 key={reservation.id}
-                className="flex items-center justify-between gap-3 rounded-2xl border border-ink/10 bg-white p-4"
+                className="flex items-center justify-between gap-3 rounded-2xl border border-ink/10 bg-card p-4"
               >
                 <div className="space-y-1 text-sm text-ink/70">
                   <p className="font-bold text-ink">

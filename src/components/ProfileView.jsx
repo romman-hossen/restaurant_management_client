@@ -52,13 +52,13 @@ export default function ProfileView({ children }) {
 
   return (
     <div className="space-y-5">
-      <header className="flex items-center gap-4 rounded-2xl bg-ink p-5 text-cream">
-        <span className="flex size-14 shrink-0 items-center justify-center rounded-full bg-coral text-xl font-extrabold text-white">
+      <header className="flex items-center gap-4 rounded-2xl bg-hero p-5 text-hero-foreground">
+        <span className="flex size-14 shrink-0 items-center justify-center rounded-full bg-coral text-xl font-extrabold text-primary-foreground">
           {user.first_name[0].toUpperCase()}
         </span>
         <div className="min-w-0">
           <h1 className="truncate text-2xl font-extrabold">{fullName(user)}</h1>
-          <p className="truncate text-sm text-cream/80">{user.email}</p>
+          <p className="truncate text-sm text-hero-foreground/80">{user.email}</p>
         </div>
       </header>
 

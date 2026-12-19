@@ -27,7 +27,7 @@ function BuyBox({ item }) {
           aria-label={t("Option for {0}", item.name)}
           value={variant.name}
           onChange={(e) => setChoice(e.target.value)}
-          className="h-8 w-full rounded-lg border border-input bg-white px-2 text-sm"
+          className="h-8 w-full rounded-lg border border-input bg-card px-2 text-sm"
         >
           {item.variants.map((v) => (
             <option key={v.name} value={v.name}>
@@ -58,7 +58,7 @@ export default function ItemGrid({ items, onDelete, shop }) {
       {items.map((item) => (
         <li
           key={item.id}
-          className="flex flex-col overflow-hidden rounded-2xl border border-ink/10 bg-white shadow-sm animate-in fade-in-0 slide-in-from-bottom-2 duration-300 motion-reduce:animate-none"
+          className="flex flex-col overflow-hidden rounded-2xl border border-ink/10 bg-card shadow-sm animate-in fade-in-0 slide-in-from-bottom-2 duration-300 motion-reduce:animate-none"
         >
           {/* Our pictures are already small; links can point to any site */}
           {/* eslint-disable-next-line @next/next/no-img-element */}

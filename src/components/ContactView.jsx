@@ -38,7 +38,7 @@ export default function ContactView() {
   return (
     <div className="mx-auto w-full max-w-6xl space-y-10 px-4 py-12">
       <div className="grid items-start gap-6 md:grid-cols-[20rem_1fr]">
-        <section className="rounded-2xl border border-ink/10 bg-white p-6 shadow-sm">
+        <section className="rounded-2xl border border-ink/10 bg-card p-6 shadow-sm">
           <h2 className="text-xl font-extrabold text-ink">{t("Contact Information")}</h2>
           <p className="mt-1 mb-5 text-sm text-ink/60">{t("We are happy to help you.")}</p>
           <ContactList settings={settings} />
@@ -47,7 +47,7 @@ export default function ContactView() {
 
         <form
           onSubmit={handleSubmit}
-          className="space-y-4 rounded-2xl border border-ink/10 bg-white p-6 shadow-sm"
+          className="space-y-4 rounded-2xl border border-ink/10 bg-card p-6 shadow-sm"
         >
           <h2 className="text-xl font-extrabold text-ink">{t("Send Us a Message")}</h2>
           <div className="grid gap-4 sm:grid-cols-2">

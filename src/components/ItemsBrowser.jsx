@@ -48,8 +48,8 @@ export default function ItemsBrowser() {
               }
               className={`shrink-0 rounded-full border px-4 py-1.5 text-sm font-medium transition-colors ${
                 active
-                  ? "border-coral bg-coral text-white"
-                  : "border-ink/15 bg-white text-ink hover:bg-sand/40"
+                  ? "border-coral bg-coral text-primary-foreground"
+                  : "border-ink/15 bg-card text-ink hover:bg-sand/40"
               }`}
             >
               {name}
