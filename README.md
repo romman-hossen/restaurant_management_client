@@ -9,7 +9,7 @@ Start the server first, then:
 
 ```bash
 npm install
-cp .env.example .env.local
+cp .env.example .env.local   # then fill it in
 npm run dev
 ```
 
@@ -51,6 +51,17 @@ Open http://localhost:3000
 
 The server README explains how to make the first admin.
 
+## Login
+
+[Better Auth](https://www.better-auth.com) runs on this website (`src/lib/auth.js`,
+`/api/auth`) and keeps accounts in MongoDB.
+
+1. Logging in sets a safe cookie (httpOnly) for this website.
+2. The browser then asks Better Auth for a JWT and keeps it in `sessionStorage`
+   (`src/lib/token.js`).
+3. Every request to the restaurant server sends it as `Authorization: Bearer ...`
+   (`src/lib/api.js`). After 15 minutes a new one is fetched by itself.
+
 ## Language
 
 An admin picks English or Bangla on the Settings page. In the code a text is
@@ -59,5 +70,11 @@ translation goes in `src/lib/bangla.js`. Without one it stays English.
 
 ## Deploy on Vercel
 
-Set `NEXT_PUBLIC_API_URL` in the Vercel project to the address of the deployed
-server, then run `vercel --prod`. Locally it keeps using `.env.local`.
+Add these to the Vercel project, then deploy again:
+
+| Name                  | Value                                              |
+| --------------------- | -------------------------------------------------- |
+| `NEXT_PUBLIC_API_URL` | address of the deployed restaurant server          |
+| `MONGO_URI`           | the same database as the server                    |
+| `BETTER_AUTH_URL`     | address of this website, also set on the server    |
+| `BETTER_AUTH_SECRET`  | random text of at least 32 characters              |
