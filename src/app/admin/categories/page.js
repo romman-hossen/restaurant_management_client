@@ -15,6 +15,7 @@ import StatCards from "@/components/StatCards";
 import { Button } from "@/components/ui/button";
 import { deleteData } from "@/lib/api";
 import { formatDate } from "@/lib/format";
+import { askFirst } from "@/lib/notify";
 import { useAction } from "@/lib/useAction";
 import { useList } from "@/lib/useList";
 import { matches, usePages } from "@/lib/useTable";
@@ -32,12 +33,12 @@ export default function AdminCategoriesPage() {
   const { visible, pager } = usePages(found);
   const count = (test) => (categories.loading ? undefined : all.filter(test).length);
 
-  function remove(category) {
-    if (!window.confirm(t("Delete \"{0}\"? This cannot be undone.", category.name))) return;
+  async function remove(category) {
+    if (!(await askFirst(t("Delete \"{0}\"? This cannot be undone.", category.name)))) return;
     action.run(async () => {
       await deleteData(`/categories/${category.id}`);
       await categories.reload();
-    });
+    }, "Deleted successfully");
   }
 
   return (
@@ -62,7 +63,6 @@ export default function AdminCategoriesPage() {
       />
 
       <SearchBox value={search} onChange={setSearch} label="Search categories" />
-      {action.error && <p role="alert" className="text-sm font-medium text-coral">{t(action.error)}</p>}
       <ListState
         loading={categories.loading}
         error={categories.error}

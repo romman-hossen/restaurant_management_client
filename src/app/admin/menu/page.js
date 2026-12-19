@@ -15,6 +15,7 @@ import Switch from "@/components/Switch";
 import { Button } from "@/components/ui/button";
 import { deleteData, patchData } from "@/lib/api";
 import { formatPrice, imageSrc } from "@/lib/format";
+import { askFirst } from "@/lib/notify";
 import { useAction } from "@/lib/useAction";
 import { useList } from "@/lib/useList";
 import { matches, usePages } from "@/lib/useTable";
@@ -36,15 +37,15 @@ export default function AdminMenuPage() {
 
   const reload = () => Promise.all([menu.reload(), categories.reload()]);
 
-  const change = (request) =>
+  const change = (request, done = "Updated successfully") =>
     action.run(async () => {
       await request();
       await menu.reload();
-    });
+    }, done);
 
-  function remove(item) {
-    if (!window.confirm(t("Delete \"{0}\"?", item.name))) return;
-    change(() => deleteData(`/menu/${item.id}`));
+  async function remove(item) {
+    if (!(await askFirst(t("Delete \"{0}\"?", item.name)))) return;
+    change(() => deleteData(`/menu/${item.id}`), "Deleted successfully");
   }
 
   return (
@@ -85,7 +86,6 @@ export default function AdminMenuPage() {
         )}
       </Modal>
 
-      {action.error && <p role="alert" className="text-sm font-medium text-coral">{t(action.error)}</p>}
       <ListState
         loading={menu.loading}
         error={menu.error}

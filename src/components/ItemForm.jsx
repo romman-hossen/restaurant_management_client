@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { postData } from "@/lib/api";
+import { showError, showSuccess } from "@/lib/notify";
 import { resizeImage } from "@/lib/resizeImage";
 import { t } from "@/lib/text";
 
@@ -15,29 +16,26 @@ export default function ItemForm({ categories, onSaved }) {
   const [category, setCategory] = useState("");
   const [image, setImage] = useState("");
   const [fileKey, setFileKey] = useState(0); // changing it empties the file input
-  const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
 
   async function handleFile(event) {
     const file = event.target.files[0];
     setImage("");
-    setError("");
     if (!file) return;
 
     try {
       setImage(await resizeImage(file));
     } catch (err) {
-      setError(err.message);
+      showError(err.message);
     }
   }
 
   async function handleSubmit(event) {
     event.preventDefault();
     if (!image) {
-      setError("Please choose an image");
+      showError("Please choose an image");
       return;
     }
-    setError("");
     setSaving(true);
 
     try {
@@ -47,8 +45,9 @@ export default function ItemForm({ categories, onSaved }) {
       setImage("");
       setFileKey((key) => key + 1);
       await onSaved();
+      showSuccess("Saved successfully");
     } catch (err) {
-      setError(err.message);
+      showError(err.message);
     }
 
     setSaving(false);
@@ -104,7 +103,6 @@ export default function ItemForm({ categories, onSaved }) {
         )}
       </div>
 
-      {error && <p role="alert" className="text-sm font-medium text-coral">{t(error)}</p>}
 
       <Button type="submit" className="w-full" disabled={saving}>
         {saving ? t("Saving...") : t("Save to cart")}

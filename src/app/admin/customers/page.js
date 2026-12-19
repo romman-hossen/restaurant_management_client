@@ -16,6 +16,7 @@ import Switch from "@/components/Switch";
 import { Button } from "@/components/ui/button";
 import { deleteData, patchData } from "@/lib/api";
 import { formatDate, formatPrice, fullName } from "@/lib/format";
+import { askFirst } from "@/lib/notify";
 import { useAction } from "@/lib/useAction";
 import { useList } from "@/lib/useList";
 import { matches, usePages } from "@/lib/useTable";
@@ -36,15 +37,15 @@ export default function AdminCustomersPage() {
   const { visible, pager } = usePages(found);
   const count = (test) => (customers.loading ? undefined : all.filter(test).length);
 
-  const change = (request) =>
+  const change = (request, done = "Updated successfully") =>
     action.run(async () => {
       await request();
       await customers.reload();
-    });
+    }, done);
 
-  function remove(customer) {
+  async function remove(customer) {
     const question = t("Delete the account of {0}? Their orders stay.", fullName(customer));
-    if (window.confirm(question)) change(() => deleteData(`/customers/${customer.id}`));
+    if (await askFirst(question)) change(() => deleteData(`/customers/${customer.id}`), "Deleted successfully");
   }
 
   const details = viewing && [
@@ -82,7 +83,6 @@ export default function AdminCustomersPage() {
       />
 
       <SearchBox value={search} onChange={setSearch} label="Search customers" />
-      {action.error && <p role="alert" className="text-sm font-medium text-coral">{t(action.error)}</p>}
       <ListState
         loading={customers.loading}
         error={customers.error}

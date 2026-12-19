@@ -6,6 +6,7 @@ import ListState from "@/components/ListState";
 import { Button } from "@/components/ui/button";
 import { deleteData, patchData } from "@/lib/api";
 import { formatDateTime } from "@/lib/format";
+import { askFirst } from "@/lib/notify";
 import { useAction } from "@/lib/useAction";
 import { useList } from "@/lib/useList";
 import { usePages } from "@/lib/useTable";
@@ -16,21 +17,20 @@ export default function AdminMessagesPage() {
   const action = useAction();
   const { visible, pager } = usePages(messages.items);
 
-  const change = (request) =>
+  const change = (request, done = "Updated successfully") =>
     action.run(async () => {
       await request();
       await messages.reload();
-    });
+    }, done);
 
-  function remove(message) {
-    if (!window.confirm(t("Delete the message of {0}?", message.name))) return;
-    change(() => deleteData(`/messages/${message.id}`));
+  async function remove(message) {
+    if (!(await askFirst(t("Delete the message of {0}?", message.name)))) return;
+    change(() => deleteData(`/messages/${message.id}`), "Deleted successfully");
   }
 
   return (
     <>
       <PageTitle title="Messages" text="What visitors wrote on the Contact page" />
-      {action.error && <p role="alert" className="text-sm font-medium text-coral">{t(action.error)}</p>}
       <ListState
         loading={messages.loading}
         error={messages.error}

@@ -10,6 +10,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { patchData, postData } from "@/lib/api";
 import { formatPrice, imageSrc } from "@/lib/format";
+import { showError, showSuccess } from "@/lib/notify";
 import { resizeImage } from "@/lib/resizeImage";
 import { t } from "@/lib/text";
 
@@ -31,7 +32,6 @@ export default function MenuItemForm({ item, categories, onSaved, onClear }) {
     (item?.variants ?? []).map((v, index) => ({ ...v, key: index })),
   );
   const [upload, setUpload] = useState("");
-  const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
 
   // The new picture, or the one the item has now
@@ -53,13 +53,12 @@ export default function MenuItemForm({ item, categories, onSaved, onClear }) {
   async function handleFile(event) {
     const file = event.target.files[0];
     setUpload("");
-    setError("");
     if (!file) return;
 
     try {
       setUpload(await resizeImage(file));
     } catch (err) {
-      setError(err.message);
+      showError(err.message);
     }
   }
 
@@ -68,10 +67,9 @@ export default function MenuItemForm({ item, categories, onSaved, onClear }) {
     const url = form.imageUrl.trim();
 
     if (!item && !upload && !url) {
-      setError("Add an image link or upload a picture");
+      showError("Add an image link or upload a picture");
       return;
     }
-    setError("");
     setSaving(true);
 
     const body = {
@@ -94,8 +92,9 @@ export default function MenuItemForm({ item, categories, onSaved, onClear }) {
         await postData("/menu", body);
       }
       await onSaved();
+      showSuccess("Saved successfully");
     } catch (err) {
-      setError(err.message);
+      showError(err.message);
       setSaving(false);
     }
   }
@@ -279,7 +278,6 @@ export default function MenuItemForm({ item, categories, onSaved, onClear }) {
         </div>
       </section>
 
-      {error && <p role="alert" className="text-sm font-medium text-coral">{t(error)}</p>}
 
       <div className="flex gap-2">
         <Button type="submit" className="flex-1" disabled={saving}>

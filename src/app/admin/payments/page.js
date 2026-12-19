@@ -11,6 +11,7 @@ import SearchBox from "@/components/SearchBox";
 import { Button } from "@/components/ui/button";
 import { patchData } from "@/lib/api";
 import { formatDate, formatPrice, paymentMethods } from "@/lib/format";
+import { askFirst } from "@/lib/notify";
 import { useAction } from "@/lib/useAction";
 import { useList } from "@/lib/useList";
 import { matches, usePages } from "@/lib/useTable";
@@ -37,12 +38,12 @@ export default function AdminPaymentsPage() {
   );
   const { visible, pager } = usePages(found);
 
-  function change(order, next) {
-    if (!window.confirm(t("Mark order #{0} as {1}?", order.number, t(next)))) return;
+  async function change(order, next) {
+    if (!(await askFirst(t("Mark order #{0} as {1}?", order.number, t(next))))) return;
     action.run(async () => {
       await patchData(`/orders/${order.id}/payment`, { paymentStatus: next });
       await orders.reload();
-    });
+    }, "Updated successfully");
   }
 
   return (
@@ -58,7 +59,6 @@ export default function AdminPaymentsPage() {
         />
       </div>
 
-      {action.error && <p role="alert" className="text-sm font-medium text-coral">{t(action.error)}</p>}
       <ListState
         loading={orders.loading}
         error={orders.error}

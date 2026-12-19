@@ -14,6 +14,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { deleteData } from "@/lib/api";
+import { askFirst, showError, showSuccess } from "@/lib/notify";
 import { useList } from "@/lib/useList";
 import { t } from "@/lib/text";
 
@@ -21,19 +22,17 @@ export default function AdminCartPage() {
   const menu = useList("/menu");
   const categories = useList("/categories");
   const [modalOpen, setModalOpen] = useState(false);
-  const [error, setError] = useState("");
 
   // A new card can also create a new category, so reload both lists
   const reload = () => Promise.all([menu.reload(), categories.reload()]);
 
   async function handleDelete(item) {
-    if (!window.confirm(t("Delete \"{0}\"?", item.name))) return;
-    setError("");
-
+    if (!(await askFirst(t("Delete \"{0}\"?", item.name)))) return;
     try {
       await deleteData(`/menu/${item.id}`);
+      showSuccess("Deleted successfully");
     } catch (err) {
-      setError(err.message);
+      showError(err.message);
     }
     await reload();
   }
@@ -65,7 +64,6 @@ export default function AdminCartPage() {
         </Dialog>
       </div>
 
-      {error && <p role="alert" className="text-sm font-medium text-coral">{t(error)}</p>}
       <ListState
         loading={menu.loading}
         error={menu.error}

@@ -14,6 +14,7 @@ import StatCards from "@/components/StatCards";
 import { Button } from "@/components/ui/button";
 import { deleteData, patchData } from "@/lib/api";
 import { changeNote, formatDate, formatTime, today } from "@/lib/format";
+import { askFirst } from "@/lib/notify";
 import { useAction } from "@/lib/useAction";
 import { useList } from "@/lib/useList";
 import { matches, usePages } from "@/lib/useTable";
@@ -42,15 +43,15 @@ export default function AdminReservationsPage() {
   const count = (wanted) =>
     reservations.loading ? undefined : all.filter((r) => r.status === wanted).length;
 
-  const change = (request) =>
+  const change = (request, done = "Updated successfully") =>
     action.run(async () => {
       await request();
       await reservations.reload();
-    });
+    }, done);
 
-  function remove(reservation) {
-    if (!window.confirm(t("Delete the reservation of {0}?", reservation.name))) return;
-    change(() => deleteData(`/reservations/${reservation.id}`));
+  async function remove(reservation) {
+    if (!(await askFirst(t("Delete the reservation of {0}?", reservation.name)))) return;
+    change(() => deleteData(`/reservations/${reservation.id}`), "Deleted successfully");
   }
 
   return (
@@ -85,7 +86,6 @@ export default function AdminReservationsPage() {
         <StatusFilter value={status} onChange={setStatus} options={STATUSES} />
       </div>
 
-      {action.error && <p role="alert" className="text-sm font-medium text-coral">{t(action.error)}</p>}
       <ListState
         loading={reservations.loading}
         error={reservations.error}

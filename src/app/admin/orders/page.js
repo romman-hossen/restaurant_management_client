@@ -16,6 +16,7 @@ import StatCards from "@/components/StatCards";
 import { Button } from "@/components/ui/button";
 import { deleteData, patchData } from "@/lib/api";
 import { changeNote, formatDateTime, formatPrice, orderSummary } from "@/lib/format";
+import { askFirst } from "@/lib/notify";
 import { useAction } from "@/lib/useAction";
 import { useList } from "@/lib/useList";
 import { usePolling } from "@/lib/usePolling";
@@ -41,7 +42,7 @@ export default function AdminOrdersPage() {
   const { visible, pager } = usePages(found);
   const count = (wanted) => stats.items.orderStatus?.find((row) => row.status === wanted).count;
 
-  const change = (request) =>
+  const change = (request, done = "Updated successfully") =>
     action.run(async () => {
       try {
         await request();
@@ -49,21 +50,21 @@ export default function AdminOrdersPage() {
         // Also after an error: somebody else may have changed the order
         await Promise.all([orders.reload(), stats.reload()]);
       }
-    });
+    }, done);
 
-  function changeStatus(order, next) {
-    if (next === "cancelled" && !window.confirm(t("Cancel order #{0}?", order.number))) return;
+  async function changeStatus(order, next) {
+    if (next === "cancelled" && !(await askFirst(t("Cancel order #{0}?", order.number)))) return;
     change(() => patchData(`/orders/${order.id}/status`, { status: next }));
   }
 
-  function changePayment(order, next) {
-    if (!window.confirm(t("Mark order #{0} as {1}?", order.number, t(next)))) return;
+  async function changePayment(order, next) {
+    if (!(await askFirst(t("Mark order #{0} as {1}?", order.number, t(next))))) return;
     change(() => patchData(`/orders/${order.id}/payment`, { paymentStatus: next }));
   }
 
-  function remove(order) {
-    if (!window.confirm(t("Delete order #{0}? This cannot be undone.", order.number))) return;
-    change(() => deleteData(`/orders/${order.id}`));
+  async function remove(order) {
+    if (!(await askFirst(t("Delete order #{0}? This cannot be undone.", order.number)))) return;
+    change(() => deleteData(`/orders/${order.id}`), "Deleted successfully");
   }
 
   return (
@@ -99,7 +100,6 @@ export default function AdminOrdersPage() {
         <StatusFilter value={status} onChange={setStatus} options={STATUSES} />
       </div>
 
-      {action.error && <p role="alert" className="text-sm font-medium text-coral">{t(action.error)}</p>}
       <ListState
         loading={orders.loading}
         error={orders.error}
