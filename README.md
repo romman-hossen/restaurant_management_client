@@ -51,6 +51,13 @@ Open http://localhost:3000
 
 The server README explains how to make the first admin.
 
+## Alerts
+
+The alerts in the corner use [Sonner](https://sonner.emilkowal.ski).
+Call `showSuccess`, `showError` or `showInfo` from `src/lib/notify.js`. Instead of
+`window.confirm` use `if (!(await askFirst("Sure?"))) return;`.
+`src/components/Alerts.jsx` draws them in the colours of the theme.
+
 ## Login
 
 [Better Auth](https://www.better-auth.com) runs on this website (`src/lib/auth.js`,
