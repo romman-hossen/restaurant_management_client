@@ -8,22 +8,18 @@ import { Button } from "@/components/ui/button";
 import { postData } from "@/lib/api";
 import { useAction } from "@/lib/useAction";
 import { useList } from "@/lib/useList";
-import { useOnLeave } from "@/lib/useOnLeave";
 import { t } from "@/lib/text";
 
 const emptyForm = { name: "", email: "", subject: "", message: "" };
 
 export default function ContactView() {
   const settings = useList("/settings").items;
-  const { busy, error, run } = useAction();
+  const { busy, run } = useAction();
   const [form, setForm] = useState(emptyForm);
-  const [sent, setSent] = useState(false);
-  useOnLeave(() => setSent(false));
 
   const bind = (field) => ({
     value: form[field],
     onChange: (event) => {
-      setSent(false);
       setForm({ ...form, [field]: event.target.value });
     },
   });
@@ -33,8 +29,7 @@ export default function ContactView() {
     run(async () => {
       await postData("/messages", form);
       setForm(emptyForm);
-      setSent(true);
-    });
+    }, "Thank you! We got your message.");
   }
 
   return (
@@ -66,12 +61,6 @@ export default function ContactView() {
             required
             {...bind("message")}
           />
-          {error && <p role="alert" className="text-sm font-medium text-coral">{t(error)}</p>}
-          {sent && (
-            <p role="status" className="text-sm font-semibold text-ink">
-              {t("Thank you! We got your message.")}
-            </p>
-          )}
           <Button type="submit" disabled={busy}>
             {busy ? t("Sending...") : t("Send message")}
           </Button>

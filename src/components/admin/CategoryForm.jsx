@@ -18,7 +18,7 @@ const tips = [
 
 // Adds a new category, or edits "category" when one is given.
 export default function CategoryForm({ category, onSaved, onClear }) {
-  const { busy, error, run } = useAction();
+  const { busy, run } = useAction();
   const [form, setForm] = useState({
     name: category?.name ?? "",
     slug: category?.slug ?? "",
@@ -38,7 +38,7 @@ export default function CategoryForm({ category, onSaved, onClear }) {
       if (category) await patchData(`/categories/${category.id}`, form);
       else await postData("/categories", form);
       await onSaved();
-    });
+    }, "Saved successfully");
   }
 
   return (
@@ -101,7 +101,6 @@ export default function CategoryForm({ category, onSaved, onClear }) {
         </section>
       )}
 
-      {error && <p role="alert" className="text-sm font-medium text-coral">{t(error)}</p>}
       <div className="flex gap-2">
         <Button type="submit" className="flex-1" disabled={busy}>
           {busy ? t("Saving...") : category ? t("Save changes") : t("Create category")}

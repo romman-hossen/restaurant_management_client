@@ -1,28 +1,25 @@
 "use client";
 
 import { useState } from "react";
+import { showError, showSuccess } from "@/lib/notify";
 
-// Runs a save or delete and keeps track of "busy" and the error message.
-// run() answers true when everything went well.
+// Runs a save or delete and keeps track of "busy". An alert tells how it went:
+// "done" when everything went well, otherwise the error.
 export function useAction() {
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState("");
 
-  async function run(action) {
-    let ok = true;
-    setError("");
+  async function run(action, done) {
     setBusy(true);
 
     try {
       await action();
+      if (done) showSuccess(done);
     } catch (err) {
-      setError(err.message);
-      ok = false;
+      showError(err.message);
     }
 
     setBusy(false);
-    return ok;
   }
 
-  return { busy, error, run };
+  return { busy, run };
 }

@@ -11,9 +11,9 @@ import { t } from "@/lib/text";
 
 // Books a table, or edits "reservation" when one is given. "blank" leaves the
 // contact fields empty, for an admin who books for somebody else.
-export default function ReservationForm({ reservation, blank, onSaved }) {
+export default function ReservationForm({ reservation, blank, done = "Saved successfully", onSaved }) {
   const { user } = useAuth();
-  const { busy, error, run } = useAction();
+  const { busy, run } = useAction();
   const start = {
     name: blank ? "" : fullName(user),
     email: blank ? "" : user.email,
@@ -42,7 +42,7 @@ export default function ReservationForm({ reservation, blank, onSaved }) {
       else await postData("/reservations", data);
       setForm(start);
       await onSaved();
-    });
+    }, done);
   }
 
   return (
@@ -72,7 +72,6 @@ export default function ReservationForm({ reservation, blank, onSaved }) {
         <Field label="Guests" type="number" min={1} max={20} required {...bind("guests")} />
       </div>
       <Field label="Note (optional)" as="textarea" maxLength={300} {...bind("note")} />
-      {error && <p role="alert" className="text-sm font-medium text-coral">{t(error)}</p>}
       <Button type="submit" className="w-full" disabled={busy}>
         {busy ? t("Please wait...") : reservation ? t("Save changes") : t("Book table")}
       </Button>

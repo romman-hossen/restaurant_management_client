@@ -10,7 +10,6 @@ import { useAuth } from "@/context/AuthContext";
 import { patchData } from "@/lib/api";
 import { formatDate, fullName, today } from "@/lib/format";
 import { useAction } from "@/lib/useAction";
-import { useOnLeave } from "@/lib/useOnLeave";
 import { t } from "@/lib/text";
 
 const FIELDS = ["first_name", "last_name", "email", "phone_number", "date_of_birth", "address"];
@@ -19,10 +18,8 @@ const FIELDS = ["first_name", "last_name", "email", "phone_number", "date_of_bir
 // extra cards at the end.
 export default function ProfileView({ children }) {
   const { user, refresh } = useAuth();
-  const { busy, error, run } = useAction();
+  const { busy, run } = useAction();
   const [edits, setEdits] = useState({}); // only what was changed
-  const [saved, setSaved] = useState(false);
-  useOnLeave(() => setSaved(false));
 
   const filled = FIELDS.filter((field) => user[field]).length;
   const percent = Math.round((filled / FIELDS.length) * 100);
@@ -30,7 +27,6 @@ export default function ProfileView({ children }) {
   const bind = (field) => ({
     value: edits[field] ?? user[field] ?? "",
     onChange: (event) => {
-      setSaved(false);
       setEdits({ ...edits, [field]: event.target.value });
     },
   });
@@ -41,8 +37,7 @@ export default function ProfileView({ children }) {
       await patchData("/auth/me", edits);
       await refresh();
       setEdits({});
-      setSaved(true);
-    });
+    }, "Profile saved.");
   }
 
   const facts = [
@@ -81,12 +76,6 @@ export default function ProfileView({ children }) {
               <Field label="Date of birth" type="date" max={today()} {...bind("date_of_birth")} />
               <Field label="Address" maxLength={200} {...bind("address")} />
             </div>
-            {error && <p role="alert" className="text-sm font-medium text-coral">{t(error)}</p>}
-            {saved && (
-              <p role="status" className="text-sm font-semibold text-ink">
-                {t("Profile saved.")}
-              </p>
-            )}
             <Button type="submit" disabled={busy || Object.keys(edits).length === 0}>
               {busy ? t("Saving...") : t("Save profile")}
             </Button>

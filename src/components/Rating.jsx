@@ -20,14 +20,14 @@ export function Rating({ rating, count }) {
 }
 
 function StarButtons({ item, onSaved }) {
-  const { busy, error, run } = useAction();
+  const { busy, run } = useAction();
   const stars = item.myStars ?? 0;
 
   const rate = (value) =>
     run(async () => {
       await putData(`/menu/${item.itemId}/rating`, { stars: value });
       await onSaved();
-    });
+    }, "Thank you for rating");
 
   return (
     <li>
@@ -51,7 +51,6 @@ function StarButtons({ item, onSaved }) {
           ))}
         </span>
       </div>
-      {error && <p role="alert" className="text-xs font-medium text-coral">{t(error)}</p>}
     </li>
   );
 }

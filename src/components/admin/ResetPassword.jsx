@@ -9,17 +9,15 @@ import { t } from "@/lib/text";
 
 // For a customer who forgot their password and contacted the restaurant
 export default function ResetPassword({ customer }) {
-  const { busy, error, run } = useAction();
+  const { busy, run } = useAction();
   const [password, setPassword] = useState("");
-  const [done, setDone] = useState(false);
 
   function handleSubmit(event) {
     event.preventDefault();
     run(async () => {
       await postData(`/customers/${customer.id}/password`, { new_password: password });
       setPassword("");
-      setDone(true);
-    });
+    }, "Password changed. Their older logins are closed.");
   }
 
   return (
@@ -32,17 +30,10 @@ export default function ResetPassword({ customer }) {
         minLength={8}
         value={password}
         onChange={(event) => {
-          setDone(false);
           setPassword(event.target.value);
         }}
         required
       />
-      {error && <p role="alert" className="text-sm font-medium text-coral">{t(error)}</p>}
-      {done && (
-        <p role="status" className="text-sm font-semibold text-ink">
-          {t("Password changed. Their older logins are closed.")}
-        </p>
-      )}
       <Button type="submit" variant="outline" disabled={busy}>
         {busy ? t("Saving...") : t("Change password")}
       </Button>

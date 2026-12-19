@@ -10,7 +10,7 @@ import { t } from "@/lib/text";
 const emptyForm = { first_name: "", last_name: "", email: "", phone_number: "", password: "" };
 
 export default function CustomerForm({ onSaved }) {
-  const { busy, error, run } = useAction();
+  const { busy, run } = useAction();
   const [form, setForm] = useState(emptyForm);
 
   const bind = (field) => ({
@@ -24,7 +24,7 @@ export default function CustomerForm({ onSaved }) {
     run(async () => {
       await postData("/customers", form);
       await onSaved();
-    });
+    }, "Saved successfully");
   }
 
   return (
@@ -50,7 +50,6 @@ export default function CustomerForm({ onSaved }) {
         {...bind("password")}
         autoComplete="new-password"
       />
-      {error && <p role="alert" className="text-sm font-medium text-coral">{t(error)}</p>}
       <Button type="submit" className="w-full" disabled={busy}>
         {busy ? t("Saving...") : t("Add customer")}
       </Button>

@@ -13,12 +13,10 @@ const emptyForm = { current: "", next: "", confirm: "" };
 
 export default function PasswordForm() {
   const { refresh } = useAuth();
-  const { busy, error, run } = useAction();
+  const { busy, run } = useAction();
   const [form, setForm] = useState(emptyForm);
-  const [done, setDone] = useState(false);
   useOnLeave(() => {
     setForm(emptyForm);
-    setDone(false);
   });
 
   const bind = (field) => ({
@@ -26,7 +24,6 @@ export default function PasswordForm() {
     required: true,
     value: form[field],
     onChange: (event) => {
-      setDone(false);
       setForm({ ...form, [field]: event.target.value });
     },
   });
@@ -44,8 +41,7 @@ export default function PasswordForm() {
       );
       await refresh();
       setForm(emptyForm);
-      setDone(true);
-    });
+    }, "Password changed. Other devices are logged out.");
   }
 
   return (
@@ -59,12 +55,6 @@ export default function PasswordForm() {
         {...bind("next")}
       />
       <Field label="Confirm new password" autoComplete="new-password" {...bind("confirm")} />
-      {error && <p role="alert" className="text-sm font-medium text-coral">{t(error)}</p>}
-      {done && (
-        <p role="status" className="text-sm font-semibold text-ink">
-          {t("Password changed. Other devices are logged out.")}
-        </p>
-      )}
       <Button type="submit" disabled={busy}>
         {busy ? t("Please wait...") : t("Change password")}
       </Button>
