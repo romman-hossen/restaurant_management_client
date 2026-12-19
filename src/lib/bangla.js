@@ -636,6 +636,19 @@ const bangla = {
   openingTime: "খোলার সময়",
   closingTime: "বন্ধের সময়",
   Close: "বন্ধ করুন",
+  Yes: "হ্যাঁ",
+  No: "না",
+  "Saved successfully": "সেভ হয়েছে",
+  "Updated successfully": "আপডেট হয়েছে",
+  "Deleted successfully": "ডিলিট হয়েছে",
+  "Settings saved": "সেটিংস সেভ হয়েছে",
+  "Thank you for rating": "রেটিং দেওয়ার জন্য ধন্যবাদ",
+  "Reservation cancelled": "রিজার্ভেশন বাতিল হয়েছে",
+  "Added to your cart": "কার্টে যোগ হয়েছে",
+  "Welcome back! You are logged in.": "আবার স্বাগতম! আপনি লগইন করেছেন।",
+  "Welcome! Your account is ready.": "স্বাগতম! আপনার অ্যাকাউন্ট তৈরি।",
+  "You are logged out.": "আপনি লগআউট হয়েছেন।",
+  "Please log in to open this page.": "এই পেজ দেখতে আগে লগইন করুন।",
 };
 
 export default bangla;
