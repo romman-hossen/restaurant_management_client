@@ -17,7 +17,7 @@ const FIELDS = ["first_name", "last_name", "email", "phone_number", "date_of_bir
 // Used for customers (/profile) and for admins (/admin/profile). "children" are
 // extra cards at the end.
 export default function ProfileView({ children }) {
-  const { user, updateUser } = useAuth();
+  const { user, refresh } = useAuth();
   const { busy, error, run } = useAction();
   const [edits, setEdits] = useState({}); // only what was changed
   const [saved, setSaved] = useState(false);
@@ -36,7 +36,8 @@ export default function ProfileView({ children }) {
   function handleSubmit(event) {
     event.preventDefault();
     run(async () => {
-      updateUser(await patchData("/auth/me", edits));
+      await patchData("/auth/me", edits);
+      await refresh();
       setEdits({});
       setSaved(true);
     });

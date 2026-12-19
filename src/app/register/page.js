@@ -8,16 +8,16 @@ import Field from "@/components/Field";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/context/AuthContext";
 import { afterLogin } from "@/lib/afterLogin";
-import { postData } from "@/lib/api";
+import { ask, authClient } from "@/lib/auth-client";
 import { useAction } from "@/lib/useAction";
 import { t } from "@/lib/text";
 
-// The names must match what the server expects
+// The names must match the fields in lib/auth.js
 const emptyForm = { first_name: "", last_name: "", email: "", phone_number: "", password: "" };
 
 export default function RegisterPage() {
   const router = useRouter();
-  const { startSession } = useAuth();
+  const { refresh } = useAuth();
   const { busy, error, run } = useAction();
 
   const [form, setForm] = useState(emptyForm);
@@ -33,9 +33,10 @@ export default function RegisterPage() {
 
     run(async () => {
       if (form.password !== confirm) throw new Error("The two passwords are not the same");
-      const session = await postData("/auth/register", form);
-      startSession(session);
-      router.push(afterLogin(session.user));
+      const name = `${form.first_name} ${form.last_name}`.trim();
+      const { user } = await ask(authClient.signUp.email({ ...form, name }));
+      await refresh();
+      router.push(afterLogin(user));
     });
   }
 

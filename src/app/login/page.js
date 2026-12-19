@@ -8,13 +8,13 @@ import Field from "@/components/Field";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/context/AuthContext";
 import { afterLogin } from "@/lib/afterLogin";
-import { postData } from "@/lib/api";
+import { ask, authClient } from "@/lib/auth-client";
 import { useAction } from "@/lib/useAction";
 import { t } from "@/lib/text";
 
 export default function LoginPage() {
   const router = useRouter();
-  const { startSession } = useAuth();
+  const { refresh } = useAuth();
   const { busy, error, run } = useAction();
 
   const [email, setEmail] = useState("");
@@ -24,9 +24,9 @@ export default function LoginPage() {
     event.preventDefault(); // stop the page from reloading
 
     run(async () => {
-      const session = await postData("/auth/login", { email, password });
-      startSession(session);
-      router.push(afterLogin(session.user));
+      const { user } = await ask(authClient.signIn.email({ email, password }));
+      await refresh();
+      router.push(afterLogin(user));
     });
   }
 

@@ -4,14 +4,14 @@ import { useState } from "react";
 import Field from "@/components/Field";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/context/AuthContext";
-import { postData } from "@/lib/api";
+import { ask, authClient } from "@/lib/auth-client";
 import { useAction } from "@/lib/useAction";
 import { t } from "@/lib/text";
 
 const emptyForm = { current: "", next: "", confirm: "" };
 
 export default function PasswordForm() {
-  const { startSession } = useAuth();
+  const { refresh } = useAuth();
   const { busy, error, run } = useAction();
   const [form, setForm] = useState(emptyForm);
   const [done, setDone] = useState(false);
@@ -30,12 +30,14 @@ export default function PasswordForm() {
     event.preventDefault();
     run(async () => {
       if (form.next !== form.confirm) throw new Error("The two new passwords are not the same");
-      // Every older login stops working, so the server sends a new one
-      const session = await postData("/auth/password", {
-        current_password: form.current,
-        new_password: form.next,
-      });
-      startSession(session);
+      await ask(
+        authClient.changePassword({
+          currentPassword: form.current,
+          newPassword: form.next,
+          revokeOtherSessions: true,
+        }),
+      );
+      await refresh();
       setForm(emptyForm);
       setDone(true);
     });
