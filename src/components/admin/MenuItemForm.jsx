@@ -2,12 +2,14 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { UtensilsCrossed } from "lucide-react";
+import Badge from "@/components/admin/Badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { patchData, postData } from "@/lib/api";
-import { imageSrc } from "@/lib/format";
+import { formatPrice, imageSrc } from "@/lib/format";
 import { resizeImage } from "@/lib/resizeImage";
 import { t } from "@/lib/text";
 
@@ -180,11 +182,6 @@ export default function MenuItemForm({ item, categories, onSaved, onClear }) {
           accept="image/jpeg,image/png,image/webp"
           onChange={handleFile}
         />
-        {preview && (
-          // Links can point to any site, so next/image cannot be used
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={preview} alt={t("Preview")} className="h-28 rounded-lg object-cover" />
-        )}
       </div>
 
       <div className="space-y-2">
@@ -251,6 +248,36 @@ export default function MenuItemForm({ item, categories, onSaved, onClear }) {
         />
         {t("Available to order")}
       </label>
+
+      <section className="space-y-2">
+        <h3 className="text-sm font-medium">{t("Preview")}</h3>
+        <div className="overflow-hidden rounded-2xl border border-ink/10 bg-white">
+          <div className="flex h-36 items-center justify-center bg-sand/25">
+            {preview ? (
+              // Links can point to any site, so next/image cannot be used
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={preview} alt="" className="size-full object-cover" />
+            ) : (
+              <UtensilsCrossed className="size-8 text-coral" />
+            )}
+          </div>
+          <div className="space-y-1 p-3">
+            <div className="flex items-start justify-between gap-3">
+              <p className="min-w-0 break-words font-bold text-ink">
+                {form.name || t("Item name")}
+              </p>
+              <p className="shrink-0 font-extrabold text-ink">
+                {formatPrice((variants[0] ?? { price: form.basePrice }).price)}
+              </p>
+            </div>
+            <p className="text-xs font-medium uppercase tracking-wide text-coral">
+              {form.category || t("Category")}
+            </p>
+            <p className="line-clamp-2 break-words text-sm text-ink/60">{form.description}</p>
+            <Badge value={form.isAvailable ? "available" : "unavailable"} />
+          </div>
+        </div>
+      </section>
 
       {error && <p className="text-sm font-medium text-coral">{t(error)}</p>}
 
