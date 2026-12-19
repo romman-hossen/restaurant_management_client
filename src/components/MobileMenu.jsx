@@ -13,6 +13,7 @@ export default function MobileMenu({ pathname, user }) {
   // Inside the dashboard the sheet also lists the dashboard sections
   const inAdmin = user?.role === "admin" && pathname.startsWith("/admin");
   const siteLinks = navLinksFor(user).filter((link) => !(inAdmin && link.match === "/admin"));
+  if (user && !inAdmin) siteLinks.push({ href: "/profile", label: "Profile" });
   const groups = inAdmin
     ? [
         { title: "Dashboard", links: adminLinks },
