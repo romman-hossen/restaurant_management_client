@@ -560,6 +560,11 @@ const bangla = {
   "Not available right now": "এখন পাওয়া যাচ্ছে না",
   "This option is gone. Add the item again.": "এই অপশনটা আর নেই। আইটেমটা আবার যোগ করুন।",
   "No price yet": "এখনো দাম ঠিক হয়নি",
+  "Show password": "পাসওয়ার্ড দেখান",
+  "Hide password": "পাসওয়ার্ড লুকান",
+  "Order your favourite food online": "পছন্দের খাবার অনলাইনে অর্ডার করুন",
+  "Book a table in a minute": "এক মিনিটে টেবিল বুক করুন",
+  "Give stars to the food you liked": "ভালো লাগা খাবারে স্টার দিন",
   "Invalid password": "এখনকার পাসওয়ার্ড ভুল",
   "Invalid email": "সঠিক ইমেইল দিন",
   "Password too short": "পাসওয়ার্ডে অন্তত ৮টি অক্ষর লাগবে",
@@ -582,6 +587,10 @@ const bangla = {
   "This order was just changed. Please reload.": "অর্ডারটা এইমাত্র বদলেছে। পেজ রিলোড করুন।",
   "You can rate this food after your order is completed":
     "অর্ডার সম্পন্ন হলে এই খাবারের রেটিং দিতে পারবেন",
+  "Please pick a date within one year": "এক বছরের মধ্যের কোনো তারিখ বাছুন",
+  "This reservation was cancelled. Please make a new one.":
+    "এই রিজার্ভেশন বাতিল হয়ে গেছে। নতুন একটা করুন।",
+  "Internal server error": "সার্ভারে সমস্যা হয়েছে। একটু পরে আবার চেষ্টা করুন।",
   "Please pick a time in the future": "সামনের কোনো সময় বাছুন",
   "Password must be at least 8 characters": "পাসওয়ার্ডে অন্তত ৮টি অক্ষর লাগবে",
   "Password must be at most 72 bytes": "পাসওয়ার্ড বেশি লম্বা হয়ে গেছে",
