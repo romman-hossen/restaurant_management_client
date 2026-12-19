@@ -89,14 +89,14 @@ export default function CartView() {
   }
 
   return (
-    <main className="mx-auto grid w-full max-w-4xl items-start gap-6 px-4 py-10 md:grid-cols-[1fr_20rem]">
-      <section className="space-y-3">
+    <main className="mx-auto grid w-full max-w-4xl grid-cols-1 items-start gap-6 px-4 py-10 md:grid-cols-[1fr_20rem]">
+      <section className="min-w-0 space-y-3">
         <h1 className="text-2xl font-extrabold text-ink">{t("Your cart")}</h1>
 
         {lines.map((line) => (
           <div
             key={line.key}
-            className="flex items-center gap-3 rounded-2xl border border-ink/10 bg-white p-3"
+            className="flex flex-wrap items-center gap-3 rounded-2xl border border-ink/10 bg-card p-3"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -104,17 +104,17 @@ export default function CartView() {
               alt=""
               className="size-16 shrink-0 rounded-xl object-cover"
             />
-            <div className="min-w-0 flex-1">
+            <div className="min-w-32 flex-1">
               <p className="truncate font-bold text-ink">{line.name}</p>
               <p className="text-sm text-ink/60">
                 {line.variant && `${line.variant} · `}
                 {formatPrice(line.price)}
               </p>
               {line.problem && (
-                <p className="text-xs font-semibold text-coral">{line.problem}</p>
+                <p className="text-xs font-semibold text-coral">{t(line.problem)}</p>
               )}
             </div>
-            <div className="flex items-center gap-2">
+            <div className="ml-auto flex items-center gap-2">
               <Button
                 size="icon"
                 variant="outline"
@@ -147,7 +147,7 @@ export default function CartView() {
 
       <form
         onSubmit={handleSubmit}
-        className="space-y-4 rounded-2xl border border-ink/10 bg-white p-4 shadow-sm"
+        className="space-y-4 rounded-2xl border border-ink/10 bg-card p-4 shadow-sm"
       >
         <dl className="space-y-1 text-sm">
           <div className="flex justify-between">
