@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import ContactList from "@/components/ContactList";
+import Logo from "@/components/Logo";
 import SocialLinks from "@/components/SocialLinks";
 import { useList } from "@/lib/useList";
 import { t } from "@/lib/text";
@@ -42,15 +42,13 @@ export default function Footer() {
   const { name = "HungryMania", ...contact } = useList("/settings").items;
 
   return (
-    <footer className="mt-16 border-t border-ink/10 bg-sand/25">
+    <footer className="mt-16 border-t border-ink/10 bg-sand/25 dark:bg-card">
       <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 py-12 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1.2fr]">
         <div>
           <Link href="/" aria-label="HungryMania home" className="inline-block">
-            <Image
-              src="/HungryLOgo.png"
-              alt="HungryMania - Food & Restaurant Hub"
-              width={1091}
-              height={366}
+            <Logo
+              light={{ src: "/HungryLOgo.png", width: 1091, height: 366 }}
+              dark={{ src: "/logo-footer-dark.webp", width: 900, height: 302 }}
               className="h-14 w-auto"
             />
           </Link>

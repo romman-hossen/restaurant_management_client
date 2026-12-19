@@ -1,10 +1,10 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ShoppingCart } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import Logo from "@/components/Logo";
 import MobileMenu from "@/components/MobileMenu";
 import { useAuth } from "@/context/AuthContext";
 import { useCart } from "@/lib/cart";
@@ -51,13 +51,10 @@ export default function Navbar() {
               aria-label="HungryMania home"
               className="flex shrink-0 items-center justify-self-start py-2"
             >
-              <Image
-                src="/LOGO-nav.webp"
-                alt="HungryMania - Food & Restaurant Hub"
-                width={1692}
-                height={513}
-                priority
-                className="h-11 w-auto sm:h-12"
+              <Logo
+                light={{ src: "/LOGO-nav.webp", width: 1692, height: 513 }}
+                dark={{ src: "/logo-dark.webp", width: 900, height: 273, preload: true }}
+                className="h-10 w-auto sm:h-12"
               />
             </Link>
 
@@ -68,7 +65,7 @@ export default function Navbar() {
                 <Link href="/cart" aria-label={t("Cart, {0} items", inCart)}>
                   <ShoppingCart className="size-5" />
                   {inCart > 0 && (
-                    <span className="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-coral px-1 text-[10px] font-bold text-white">
+                    <span className="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-coral px-1 text-[10px] font-bold text-primary-foreground">
                       {inCart}
                     </span>
                   )}
