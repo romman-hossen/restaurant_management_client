@@ -14,8 +14,9 @@ import { t } from "@/lib/text";
 
 const FIELDS = ["first_name", "last_name", "email", "phone_number", "date_of_birth", "address"];
 
-// Used for customers (/profile) and for admins (/admin/profile)
-export default function ProfileView() {
+// Used for customers (/profile) and for admins (/admin/profile). "children" are
+// extra cards at the end.
+export default function ProfileView({ children }) {
   const { user, updateUser } = useAuth();
   const { busy, error, run } = useAction();
   const [edits, setEdits] = useState({}); // only what was changed
@@ -112,6 +113,7 @@ export default function ProfileView() {
         <Card title="Change password">
           <PasswordForm />
         </Card>
+        {children}
       </div>
     </div>
   );
