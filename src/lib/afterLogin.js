@@ -5,7 +5,8 @@ export function afterLogin(user) {
   // Only a page of this website, never a link to another one
   if (next?.startsWith("/") && URL.canParse(next, window.location.origin)) {
     const { origin, pathname, search } = new URL(next, window.location.origin);
-    if (origin === window.location.origin) return pathname + search;
+    // "//" at the start would be the address of another website
+    if (origin === window.location.origin && !pathname.startsWith("//")) return pathname + search;
   }
   return user.role === "admin" ? "/admin/dashboard" : "/";
 }
